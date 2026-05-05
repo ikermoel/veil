@@ -1,0 +1,11 @@
+config: veil_10m_n1_nocnn
+n_blanks: 1
+canvas: 32x64
+use_cnn: False
+
+Layout per sample (top to bottom): GROUND_TRUTH, DRAFT, REFINED (if CNN)
+
+Sample 0: ' a'
+Sample 1: ' huge'
+Sample 2: ' brake'
+Sample 3: ' upgrade'

@@ -1,0 +1,11 @@
+config: veil_10m_n20_nocnn
+n_blanks: 20
+canvas: 32x480
+use_cnn: False
+
+Layout per sample (top to bottom): GROUND_TRUTH, DRAFT, REFINED (if CNN)
+
+Sample 0: ' a huge brake upgrade. The front and rear Rotora BBK brake packages were the perfect solution because'
+Sample 1: ' they do not require a master cylinder upgrade. Also, the huge AP Racing or Brembo Bra'
+Sample 2: 'kes would have literally cost thousands of dollars more in addition to the cost of the new master cylinders.'
+Sample 3: '\nBelow are race and testing notes from the first few times the brakes were used the track. These'

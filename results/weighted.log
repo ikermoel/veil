@@ -1,0 +1,114 @@
+=== Training veil_10m_n5_weighted ===
+Device: cuda | dtype: torch.float32
+Params: {'transformer': '17.72M', 'pixel_head': '0.24M', 'vocab_head': '12.87M', 'cnn': '0.43M', 'total': '31.26M'}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/root/veil_code/veil/data/dataset.py:67: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:206.)
+  img_tensor = torch.from_numpy(img_arr).float().unsqueeze(0) / 255.0
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2572 > 1024). Running this sequence through the model will result in indexing errors
+step 25/2500 | loss 12.7709 | sps 1.26
+step 50/2500 | loss 11.6024 | sps 7.85
+step 75/2500 | loss 9.9867 | sps 7.85
+step 100/2500 | loss 9.0387 | sps 7.85
+step 125/2500 | loss 9.3208 | sps 7.84
+step 150/2500 | loss 9.4951 | sps 7.89
+step 175/2500 | loss 9.1982 | sps 7.83
+step 200/2500 | loss 8.8777 | sps 7.81
+step 225/2500 | loss 8.8331 | sps 7.81
+step 250/2500 | loss 8.9170 | sps 7.80
+step 275/2500 | loss 8.4108 | sps 7.77
+step 300/2500 | loss 8.6838 | sps 7.86
+step 325/2500 | loss 8.4921 | sps 7.82
+step 350/2500 | loss 9.0867 | sps 7.83
+step 375/2500 | loss 9.1440 | sps 7.80
+step 400/2500 | loss 9.3936 | sps 7.82
+step 425/2500 | loss 8.7294 | sps 7.77
+step 450/2500 | loss 9.2587 | sps 7.77
+step 475/2500 | loss 8.9937 | sps 7.75
+step 500/2500 | loss 8.7705 | sps 7.83
+saved veil_10m_n5_weighted_step00000500.pt
+step 525/2500 | loss 9.0582 | sps 7.45
+step 550/2500 | loss 9.0256 | sps 7.80
+step 575/2500 | loss 8.9489 | sps 7.82
+step 600/2500 | loss 9.7718 | sps 7.82
+step 625/2500 | loss 8.9397 | sps 7.79
+step 650/2500 | loss 8.9875 | sps 7.77
+step 675/2500 | loss 9.4959 | sps 7.81
+step 700/2500 | loss 9.0122 | sps 7.82
+step 725/2500 | loss 8.8665 | sps 7.74
+step 750/2500 | loss 9.2762 | sps 7.84
+step 775/2500 | loss 8.2848 | sps 7.78
+step 800/2500 | loss 8.9366 | sps 7.83
+step 825/2500 | loss 8.7816 | sps 7.81
+step 850/2500 | loss 8.3874 | sps 7.83
+step 875/2500 | loss 8.8115 | sps 7.81
+step 900/2500 | loss 9.2989 | sps 7.76
+step 925/2500 | loss 8.7576 | sps 7.85
+step 950/2500 | loss 9.1824 | sps 7.79
+step 975/2500 | loss 8.3705 | sps 7.82
+step 1000/2500 | loss 8.7305 | sps 7.83
+saved veil_10m_n5_weighted_step00001000.pt
+step 1025/2500 | loss 8.5876 | sps 7.37
+step 1050/2500 | loss 9.5120 | sps 7.73
+step 1075/2500 | loss 8.1619 | sps 7.78
+step 1100/2500 | loss 8.5848 | sps 7.81
+step 1125/2500 | loss 9.2773 | sps 7.77
+step 1150/2500 | loss 8.7219 | sps 7.81
+step 1175/2500 | loss 8.7879 | sps 7.78
+step 1200/2500 | loss 8.8921 | sps 7.61
+step 1225/2500 | loss 8.4668 | sps 7.82
+step 1250/2500 | loss 8.3928 | sps 7.81
+step 1275/2500 | loss 9.1626 | sps 7.78
+step 1300/2500 | loss 8.7431 | sps 7.78
+step 1325/2500 | loss 8.4021 | sps 7.76
+step 1350/2500 | loss 10.1719 | sps 7.81
+step 1375/2500 | loss 9.9396 | sps 7.83
+step 1400/2500 | loss 8.6271 | sps 7.79
+step 1425/2500 | loss 9.0980 | sps 7.75
+step 1450/2500 | loss 8.8598 | sps 7.78
+step 1475/2500 | loss 8.2877 | sps 7.82
+step 1500/2500 | loss 8.6681 | sps 7.85
+saved veil_10m_n5_weighted_step00001500.pt
+step 1525/2500 | loss 9.3117 | sps 7.43
+step 1550/2500 | loss 8.4631 | sps 7.83
+step 1575/2500 | loss 8.3730 | sps 7.86
+step 1600/2500 | loss 8.8182 | sps 7.73
+step 1625/2500 | loss 8.6238 | sps 7.82
+step 1650/2500 | loss 8.9674 | sps 7.83
+step 1675/2500 | loss 8.4896 | sps 7.85
+step 1700/2500 | loss 8.7348 | sps 7.81
+step 1725/2500 | loss 8.1922 | sps 7.80
+step 1750/2500 | loss 8.6226 | sps 7.84
+step 1775/2500 | loss 8.8144 | sps 7.83
+step 1800/2500 | loss 10.2019 | sps 7.85
+step 1825/2500 | loss 8.0800 | sps 7.84
+step 1850/2500 | loss 8.2009 | sps 7.86
+step 1875/2500 | loss 9.0781 | sps 7.82
+step 1900/2500 | loss 8.6324 | sps 7.84
+step 1925/2500 | loss 8.4638 | sps 7.85
+step 1950/2500 | loss 8.4542 | sps 7.83
+step 1975/2500 | loss 8.0312 | sps 7.86
+step 2000/2500 | loss 8.8404 | sps 7.81
+saved veil_10m_n5_weighted_step00002000.pt
+step 2025/2500 | loss 9.3641 | sps 7.39
+step 2050/2500 | loss 9.0500 | sps 7.77
+step 2075/2500 | loss 8.9991 | sps 7.74
+step 2100/2500 | loss 8.2076 | sps 7.77
+step 2125/2500 | loss 7.8949 | sps 7.83
+step 2150/2500 | loss 8.3730 | sps 7.82
+step 2175/2500 | loss 8.8425 | sps 7.78
+step 2200/2500 | loss 8.0628 | sps 7.78
+step 2225/2500 | loss 8.8668 | sps 7.86
+step 2250/2500 | loss 8.7880 | sps 7.78
+step 2275/2500 | loss 8.3636 | sps 7.82
+step 2300/2500 | loss 8.4087 | sps 7.80
+step 2325/2500 | loss 8.5595 | sps 7.85
+step 2350/2500 | loss 8.8554 | sps 7.82
+step 2375/2500 | loss 9.0667 | sps 7.80
+step 2400/2500 | loss 9.0380 | sps 7.84
+step 2425/2500 | loss 8.5642 | sps 7.82
+step 2450/2500 | loss 8.6947 | sps 7.84
+step 2475/2500 | loss 9.2613 | sps 7.80
+step 2500/2500 | loss 8.8773 | sps 7.84
+saved veil_10m_n5_weighted_step00002500.pt
+Training complete.
+terminate called without an active exception

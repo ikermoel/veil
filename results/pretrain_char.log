@@ -1,0 +1,111 @@
+Char pretrain model: 0.21M params
+  embed: 32.8K
+  pixel_head: 172.8K
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+step 25/2500 | loss 1.0228 | sps 1.34
+step 50/2500 | loss 1.0175 | sps 37.62
+step 75/2500 | loss 0.9270 | sps 36.55
+step 100/2500 | loss 0.6830 | sps 37.76
+step 125/2500 | loss 0.5183 | sps 36.82
+step 150/2500 | loss 0.4534 | sps 37.34
+step 175/2500 | loss 0.3766 | sps 37.27
+step 200/2500 | loss 0.3345 | sps 37.52
+step 225/2500 | loss 0.3015 | sps 37.02
+step 250/2500 | loss 0.2602 | sps 37.19
+step 275/2500 | loss 0.2021 | sps 36.89
+step 300/2500 | loss 0.1718 | sps 37.68
+step 325/2500 | loss 0.1582 | sps 36.91
+step 350/2500 | loss 0.1297 | sps 37.81
+step 375/2500 | loss 0.1051 | sps 37.59
+step 400/2500 | loss 0.1308 | sps 37.44
+step 425/2500 | loss 0.0935 | sps 37.42
+step 450/2500 | loss 0.0794 | sps 37.98
+step 475/2500 | loss 0.0661 | sps 37.88
+step 500/2500 | loss 0.0594 | sps 36.86
+saved char_pretrain_n5_step00000500.pt + char_pretrain_n5_step00000500.png
+step 525/2500 | loss 0.0611 | sps 35.28
+step 550/2500 | loss 0.0644 | sps 36.02
+step 575/2500 | loss 0.0526 | sps 38.09
+step 600/2500 | loss 0.0536 | sps 36.20
+step 625/2500 | loss 0.0519 | sps 37.69
+step 650/2500 | loss 0.0372 | sps 37.25
+step 675/2500 | loss 0.0456 | sps 37.97
+step 700/2500 | loss 0.0471 | sps 36.79
+step 725/2500 | loss 0.0377 | sps 37.88
+step 750/2500 | loss 0.0447 | sps 36.59
+step 775/2500 | loss 0.0530 | sps 37.90
+step 800/2500 | loss 0.0530 | sps 36.69
+step 825/2500 | loss 0.0383 | sps 37.82
+step 850/2500 | loss 0.0516 | sps 37.23
+step 875/2500 | loss 0.0375 | sps 37.66
+step 900/2500 | loss 0.0323 | sps 36.82
+step 925/2500 | loss 0.0352 | sps 38.01
+step 950/2500 | loss 0.0388 | sps 38.06
+step 975/2500 | loss 0.0322 | sps 37.61
+step 1000/2500 | loss 0.0327 | sps 36.75
+saved char_pretrain_n5_step00001000.pt + char_pretrain_n5_step00001000.png
+step 1025/2500 | loss 0.0356 | sps 37.20
+step 1050/2500 | loss 0.0349 | sps 37.57
+step 1075/2500 | loss 0.0331 | sps 38.13
+step 1100/2500 | loss 0.0376 | sps 37.81
+step 1125/2500 | loss 0.0346 | sps 37.81
+step 1150/2500 | loss 0.0362 | sps 36.79
+step 1175/2500 | loss 0.0346 | sps 37.80
+step 1200/2500 | loss 0.0303 | sps 36.92
+step 1225/2500 | loss 0.0336 | sps 37.63
+step 1250/2500 | loss 0.0316 | sps 37.99
+step 1275/2500 | loss 0.0308 | sps 38.04
+step 1300/2500 | loss 0.0404 | sps 36.48
+step 1325/2500 | loss 0.0301 | sps 37.83
+step 1350/2500 | loss 0.0301 | sps 36.41
+step 1375/2500 | loss 0.0320 | sps 37.53
+step 1400/2500 | loss 0.0277 | sps 36.64
+step 1425/2500 | loss 0.0312 | sps 36.96
+step 1450/2500 | loss 0.0353 | sps 37.85
+step 1475/2500 | loss 0.0295 | sps 38.27
+step 1500/2500 | loss 0.0339 | sps 36.83
+saved char_pretrain_n5_step00001500.pt + char_pretrain_n5_step00001500.png
+step 1525/2500 | loss 0.0405 | sps 37.60
+step 1550/2500 | loss 0.0251 | sps 37.30
+step 1575/2500 | loss 0.0281 | sps 38.11
+step 1600/2500 | loss 0.0343 | sps 37.56
+step 1625/2500 | loss 0.0293 | sps 38.23
+step 1650/2500 | loss 0.0311 | sps 37.11
+step 1675/2500 | loss 0.0275 | sps 36.26
+step 1700/2500 | loss 0.0273 | sps 36.90
+step 1725/2500 | loss 0.0279 | sps 37.78
+step 1750/2500 | loss 0.0316 | sps 38.09
+step 1775/2500 | loss 0.0280 | sps 38.30
+step 1800/2500 | loss 0.0390 | sps 36.85
+step 1825/2500 | loss 0.0293 | sps 37.76
+step 1850/2500 | loss 0.0293 | sps 37.22
+step 1875/2500 | loss 0.0279 | sps 36.52
+step 1900/2500 | loss 0.0337 | sps 37.10
+step 1925/2500 | loss 0.0324 | sps 37.28
+step 1950/2500 | loss 0.0317 | sps 36.93
+step 1975/2500 | loss 0.0325 | sps 37.69
+step 2000/2500 | loss 0.0269 | sps 36.38
+saved char_pretrain_n5_step00002000.pt + char_pretrain_n5_step00002000.png
+step 2025/2500 | loss 0.0314 | sps 37.59
+step 2050/2500 | loss 0.0390 | sps 37.17
+step 2075/2500 | loss 0.0282 | sps 37.89
+step 2100/2500 | loss 0.0299 | sps 37.28
+step 2125/2500 | loss 0.0392 | sps 38.10
+step 2150/2500 | loss 0.0266 | sps 36.78
+step 2175/2500 | loss 0.0258 | sps 37.70
+step 2200/2500 | loss 0.0294 | sps 37.19
+step 2225/2500 | loss 0.0332 | sps 37.90
+step 2250/2500 | loss 0.0280 | sps 37.24
+step 2275/2500 | loss 0.0299 | sps 39.08
+step 2300/2500 | loss 0.0300 | sps 36.92
+step 2325/2500 | loss 0.0325 | sps 38.06
+step 2350/2500 | loss 0.0496 | sps 37.18
+step 2375/2500 | loss 0.0272 | sps 37.75
+step 2400/2500 | loss 0.0275 | sps 37.05
+step 2425/2500 | loss 0.0293 | sps 37.61
+step 2450/2500 | loss 0.0361 | sps 37.79
+step 2475/2500 | loss 0.0317 | sps 37.97
+step 2500/2500 | loss 0.0272 | sps 37.09
+saved char_pretrain_n5_step00002500.pt + char_pretrain_n5_step00002500.png
+Pretrain complete.
+terminate called without an active exception

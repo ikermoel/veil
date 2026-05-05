@@ -1,0 +1,34 @@
+# Checkpoints son demasiado grandes para GitHub (~200MB cada uno, 11GB total)
+checkpoints/
+*.pt
+*.bin
+*.safetensors
+
+# Caches
+__pycache__/
+*.pyc
+*.pyo
+.deps_installed
+.ipynb_checkpoints/
+
+# Datasets cacheados
+data_cache/
+**/.cache/
+
+# Wandb local
+wandb/
+*.log.wandb
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Logs grandes (los pequeños sí se incluyen)
+*.log.gz
+
+# Resultados temporales
+results/tmp/

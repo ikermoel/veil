@@ -1,0 +1,118 @@
+[veil_char] loaded char embeddings from char_pretrain_n5_step00002500.pt
+[veil_char] loaded pixel_input_ln from char_pretrain_n5_step00002500.pt
+[veil_char] loaded pixel_head from char_pretrain_n5_step00002500.pt
+[veil_char] frozen: pixel_head + pixel_input_ln + tok_embed
+Params: {'transformer': '4.83M', 'pixel_head': '0.17M', 'vocab_head': '0.03M', 'cnn': '0.00M', 'total': '5.03M'}
+Trainable: 4.79M
+Loading VGG perceptual...
+Downloading: "https://download.pytorch.org/models/vgg16-397923af.pth" to /root/.cache/torch/hub/checkpoints/vgg16-397923af.pth
+  0%|          | 0.00/528M [00:00<?, ?B/s] 10%|█         | 55.4M/528M [00:00<00:00, 580MB/s] 22%|██▏       | 116M/528M [00:00<00:00, 615MB/s]  34%|███▍      | 179M/528M [00:00<00:00, 635MB/s] 45%|████▌     | 240M/528M [00:00<00:00, 621MB/s] 57%|█████▋    | 299M/528M [00:00<00:00, 598MB/s] 68%|██████▊   | 356M/528M [00:00<00:00, 580MB/s] 78%|███████▊  | 412M/528M [00:00<00:00, 568MB/s] 89%|████████▉ | 471M/528M [00:00<00:00, 584MB/s]100%|██████████| 528M/528M [00:00<00:00, 599MB/s]
+VGG loaded.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+step 25/2500 | total 37.4262 | perc 32.3172 | pix 1.1944 | ce 4.0123 | align 1.6540 | sps 1.41
+step 50/2500 | total 38.1706 | perc 32.8200 | pix 1.2161 | ce 4.2679 | align 1.7311 | sps 43.85
+step 75/2500 | total 36.1437 | perc 30.9306 | pix 1.0214 | ce 4.2507 | align 1.7136 | sps 42.62
+step 100/2500 | total 38.1180 | perc 32.7677 | pix 1.2331 | ce 4.2860 | align 1.7240 | sps 43.98
+step 125/2500 | total 35.6647 | perc 30.2893 | pix 1.2098 | ce 4.3532 | align 1.7322 | sps 42.17
+step 150/2500 | total 37.0856 | perc 31.7914 | pix 1.2440 | ce 4.2946 | align 1.6919 | sps 43.75
+step 175/2500 | total 36.4559 | perc 31.0985 | pix 1.2925 | ce 4.3719 | align 1.6998 | sps 43.74
+step 200/2500 | total 36.6755 | perc 31.4654 | pix 1.2307 | ce 4.2776 | align 1.6557 | sps 42.75
+step 225/2500 | total 36.4927 | perc 31.2020 | pix 1.2502 | ce 4.3917 | align 1.6740 | sps 43.45
+step 250/2500 | total 37.2791 | perc 31.9743 | pix 1.2848 | ce 4.4033 | align 1.6707 | sps 42.80
+step 275/2500 | total 37.1814 | perc 31.9346 | pix 1.3288 | ce 4.3820 | align 1.6339 | sps 41.76
+step 300/2500 | total 36.9175 | perc 31.6923 | pix 1.2954 | ce 4.4016 | align 1.6285 | sps 40.47
+step 325/2500 | total 36.9147 | perc 31.6538 | pix 1.3353 | ce 4.4523 | align 1.6288 | sps 41.29
+step 350/2500 | total 35.7152 | perc 30.6055 | pix 1.1916 | ce 4.3941 | align 1.5978 | sps 42.21
+step 375/2500 | total 38.2030 | perc 32.9337 | pix 1.4026 | ce 4.4682 | align 1.6138 | sps 42.05
+step 400/2500 | total 35.6003 | perc 30.5354 | pix 1.1900 | ce 4.4021 | align 1.5747 | sps 43.14
+step 425/2500 | total 35.9318 | perc 30.8719 | pix 1.2525 | ce 4.4016 | align 1.5566 | sps 42.46
+step 450/2500 | total 36.9846 | perc 31.8615 | pix 1.3540 | ce 4.4383 | align 1.5573 | sps 43.59
+step 475/2500 | total 34.8406 | perc 29.8554 | pix 1.1646 | ce 4.4331 | align 1.5365 | sps 42.42
+step 500/2500 | total 35.6330 | perc 30.6565 | pix 1.2326 | ce 4.3895 | align 1.5216 | sps 43.12
+saved veil_char_perceptual_n5_step00000500.pt | sample texts: [' Divi', 'ne Co', 'medy ', 'by Da']
+step 525/2500 | total 35.7075 | perc 30.7604 | pix 1.2015 | ce 4.3960 | align 1.5138 | sps 9.96
+step 550/2500 | total 36.3926 | perc 31.4131 | pix 1.2468 | ce 4.4408 | align 1.5120 | sps 42.61
+step 575/2500 | total 35.0191 | perc 30.1451 | pix 1.1593 | ce 4.4023 | align 1.4868 | sps 42.51
+step 600/2500 | total 36.2096 | perc 31.3251 | pix 1.2310 | ce 4.3913 | align 1.4758 | sps 43.07
+step 625/2500 | total 37.9744 | perc 32.9392 | pix 1.3833 | ce 4.4939 | align 1.4977 | sps 43.67
+step 650/2500 | total 36.2471 | perc 31.3015 | pix 1.3166 | ce 4.4492 | align 1.4763 | sps 43.60
+step 675/2500 | total 35.3730 | perc 30.5473 | pix 1.1835 | ce 4.4220 | align 1.4537 | sps 42.88
+step 700/2500 | total 36.5050 | perc 31.6139 | pix 1.2979 | ce 4.4475 | align 1.4540 | sps 42.56
+step 725/2500 | total 34.6464 | perc 29.8906 | pix 1.1492 | ce 4.4191 | align 1.4277 | sps 43.00
+step 750/2500 | total 34.5191 | perc 29.7547 | pix 1.1447 | ce 4.4424 | align 1.4297 | sps 42.43
+step 775/2500 | total 35.0664 | perc 30.3292 | pix 1.1666 | ce 4.4172 | align 1.4144 | sps 43.56
+step 800/2500 | total 38.3131 | perc 33.3598 | pix 1.5526 | ce 4.4626 | align 1.4191 | sps 42.45
+step 825/2500 | total 36.2510 | perc 31.4571 | pix 1.2838 | ce 4.4644 | align 1.4063 | sps 43.54
+step 850/2500 | total 36.0014 | perc 31.2229 | pix 1.2867 | ce 4.4632 | align 1.3980 | sps 41.98
+step 875/2500 | total 34.8718 | perc 30.1473 | pix 1.1947 | ce 4.4698 | align 1.3931 | sps 41.55
+step 900/2500 | total 35.2209 | perc 30.5292 | pix 1.1936 | ce 4.4355 | align 1.3822 | sps 42.17
+step 925/2500 | total 35.8176 | perc 31.0511 | pix 1.2826 | ce 4.5030 | align 1.3872 | sps 43.31
+step 950/2500 | total 35.4280 | perc 30.7468 | pix 1.2275 | ce 4.4568 | align 1.3652 | sps 43.57
+step 975/2500 | total 35.9131 | perc 31.2287 | pix 1.2233 | ce 4.4697 | align 1.3659 | sps 42.41
+step 1000/2500 | total 35.1167 | perc 30.4405 | pix 1.2247 | ce 4.4899 | align 1.3584 | sps 43.38
+saved veil_char_perceptual_n5_step00001000.pt | sample texts: [' Divi', 'ne Co', 'medy ', 'by Da']
+step 1025/2500 | total 34.7823 | perc 30.1745 | pix 1.1961 | ce 4.4282 | align 1.3406 | sps 9.61
+step 1050/2500 | total 35.8765 | perc 31.2412 | pix 1.2008 | ce 4.4817 | align 1.3452 | sps 42.46
+step 1075/2500 | total 35.0619 | perc 30.4308 | pix 1.2196 | ce 4.5005 | align 1.3356 | sps 43.53
+step 1100/2500 | total 34.9835 | perc 30.3617 | pix 1.2102 | ce 4.5016 | align 1.3331 | sps 43.15
+step 1125/2500 | total 35.6519 | perc 31.0307 | pix 1.2409 | ce 4.4911 | align 1.3267 | sps 42.34
+step 1150/2500 | total 34.7476 | perc 30.2242 | pix 1.1308 | ce 4.4519 | align 1.3112 | sps 43.39
+step 1175/2500 | total 34.7827 | perc 30.2045 | pix 1.1812 | ce 4.5044 | align 1.3181 | sps 42.69
+step 1200/2500 | total 34.9892 | perc 30.3843 | pix 1.2263 | ce 4.5178 | align 1.3182 | sps 43.65
+step 1225/2500 | total 34.7956 | perc 30.2604 | pix 1.1657 | ce 4.5026 | align 1.3008 | sps 42.30
+step 1250/2500 | total 35.9020 | perc 31.3302 | pix 1.2611 | ce 4.4825 | align 1.2983 | sps 43.64
+step 1275/2500 | total 35.4033 | perc 30.8517 | pix 1.2271 | ce 4.4880 | align 1.2958 | sps 43.57
+step 1300/2500 | total 34.7932 | perc 30.2661 | pix 1.1752 | ce 4.5149 | align 1.2925 | sps 42.65
+step 1325/2500 | total 35.1720 | perc 30.6210 | pix 1.2169 | ce 4.5354 | align 1.2909 | sps 43.61
+step 1350/2500 | total 35.6070 | perc 31.0669 | pix 1.2523 | ce 4.5108 | align 1.2803 | sps 42.61
+step 1375/2500 | total 34.2363 | perc 29.6738 | pix 1.2337 | ce 4.5599 | align 1.2888 | sps 43.58
+step 1400/2500 | total 35.9526 | perc 31.3451 | pix 1.2977 | ce 4.5961 | align 1.2899 | sps 42.35
+step 1425/2500 | total 35.4427 | perc 30.8682 | pix 1.2836 | ce 4.5642 | align 1.2817 | sps 43.54
+step 1450/2500 | total 34.7119 | perc 30.1648 | pix 1.2310 | ce 4.5742 | align 1.2797 | sps 43.60
+step 1475/2500 | total 36.0534 | perc 31.5493 | pix 1.2446 | ce 4.5209 | align 1.2628 | sps 42.58
+step 1500/2500 | total 35.8759 | perc 31.3143 | pix 1.3087 | ce 4.5632 | align 1.2692 | sps 43.10
+saved veil_char_perceptual_n5_step00001500.pt | sample texts: [' Divi', 'ne Co', 'medy ', 'by Da']
+step 1525/2500 | total 35.0701 | perc 30.5628 | pix 1.2435 | ce 4.5592 | align 1.2589 | sps 10.06
+step 1550/2500 | total 34.8687 | perc 30.3426 | pix 1.2335 | ce 4.5886 | align 1.2664 | sps 43.30
+step 1575/2500 | total 33.9590 | perc 29.4975 | pix 1.1493 | ce 4.5724 | align 1.2575 | sps 43.50
+step 1600/2500 | total 36.1548 | perc 31.5737 | pix 1.3489 | ce 4.5992 | align 1.2634 | sps 42.49
+step 1625/2500 | total 34.4478 | perc 30.0100 | pix 1.1691 | ce 4.5479 | align 1.2444 | sps 39.70
+step 1650/2500 | total 35.1898 | perc 30.7231 | pix 1.2061 | ce 4.5621 | align 1.2475 | sps 42.05
+step 1675/2500 | total 36.5299 | perc 31.9398 | pix 1.4093 | ce 4.5973 | align 1.2531 | sps 42.13
+step 1700/2500 | total 36.6903 | perc 32.1035 | pix 1.3828 | ce 4.6147 | align 1.2555 | sps 43.52
+step 1725/2500 | total 35.3030 | perc 30.8208 | pix 1.2377 | ce 4.5813 | align 1.2445 | sps 42.21
+step 1750/2500 | total 34.3745 | perc 29.9351 | pix 1.1878 | ce 4.5628 | align 1.2383 | sps 43.60
+step 1775/2500 | total 33.9586 | perc 29.5293 | pix 1.1783 | ce 4.5744 | align 1.2339 | sps 43.21
+step 1800/2500 | total 33.7685 | perc 29.3418 | pix 1.1888 | ce 4.5690 | align 1.2308 | sps 42.47
+step 1825/2500 | total 35.2081 | perc 30.7441 | pix 1.2622 | ce 4.5724 | align 1.2306 | sps 43.52
+step 1850/2500 | total 35.1507 | perc 30.6801 | pix 1.1900 | ce 4.6129 | align 1.2459 | sps 41.85
+step 1875/2500 | total 34.4932 | perc 30.0677 | pix 1.1683 | ce 4.5844 | align 1.2330 | sps 43.53
+step 1900/2500 | total 35.3315 | perc 30.8765 | pix 1.2534 | ce 4.5860 | align 1.2262 | sps 42.53
+step 1925/2500 | total 33.9108 | perc 29.4527 | pix 1.2236 | ce 4.6060 | align 1.2322 | sps 42.77
+step 1950/2500 | total 34.4174 | perc 29.9798 | pix 1.2326 | ce 4.5874 | align 1.2226 | sps 42.33
+step 1975/2500 | total 35.9022 | perc 31.3988 | pix 1.2974 | ce 4.6274 | align 1.2333 | sps 43.27
+step 2000/2500 | total 34.0924 | perc 29.7337 | pix 1.1628 | ce 4.5408 | align 1.2075 | sps 43.35
+saved veil_char_perceptual_n5_step00002000.pt | sample texts: [' Divi', 'ne Co', 'medy ', 'by Da']
+step 2025/2500 | total 37.5880 | perc 33.0331 | pix 1.4525 | ce 4.6041 | align 1.2237 | sps 9.91
+step 2050/2500 | total 35.3463 | perc 30.9335 | pix 1.2057 | ce 4.5900 | align 1.2165 | sps 41.81
+step 2075/2500 | total 33.9951 | perc 29.6128 | pix 1.1650 | ce 4.5758 | align 1.2135 | sps 40.77
+step 2100/2500 | total 33.6104 | perc 29.2464 | pix 1.1563 | ce 4.5503 | align 1.2103 | sps 41.20
+step 2125/2500 | total 33.6363 | perc 29.2847 | pix 1.1594 | ce 4.5403 | align 1.2049 | sps 43.31
+step 2150/2500 | total 33.4800 | perc 29.1120 | pix 1.1571 | ce 4.5852 | align 1.2070 | sps 43.33
+step 2175/2500 | total 34.1911 | perc 29.8539 | pix 1.1206 | ce 4.5704 | align 1.2029 | sps 41.44
+step 2200/2500 | total 34.8997 | perc 30.4760 | pix 1.2589 | ce 4.5776 | align 1.2105 | sps 42.36
+step 2225/2500 | total 34.2927 | perc 29.8611 | pix 1.2136 | ce 4.6243 | align 1.2187 | sps 42.82
+step 2250/2500 | total 34.3634 | perc 29.9878 | pix 1.2027 | ce 4.5677 | align 1.2020 | sps 41.39
+step 2275/2500 | total 34.4274 | perc 30.0473 | pix 1.1624 | ce 4.6059 | align 1.2086 | sps 43.34
+step 2300/2500 | total 34.5589 | perc 30.1264 | pix 1.2294 | ce 4.6258 | align 1.2150 | sps 42.16
+step 2325/2500 | total 34.7973 | perc 30.3549 | pix 1.2598 | ce 4.6154 | align 1.2139 | sps 43.20
+step 2350/2500 | total 38.3199 | perc 33.6946 | pix 1.5199 | ce 4.6761 | align 1.2313 | sps 41.44
+step 2375/2500 | total 34.7796 | perc 30.3408 | pix 1.2262 | ce 4.6424 | align 1.2165 | sps 43.10
+step 2400/2500 | total 33.9838 | perc 29.6285 | pix 1.1451 | ce 4.5892 | align 1.2030 | sps 42.64
+step 2425/2500 | total 37.3533 | perc 32.8613 | pix 1.3891 | ce 4.6031 | align 1.2083 | sps 39.77
+step 2450/2500 | total 35.4434 | perc 31.0279 | pix 1.2431 | ce 4.6069 | align 1.2060 | sps 40.01
+step 2475/2500 | total 34.8739 | perc 30.4724 | pix 1.2125 | ce 4.6106 | align 1.2060 | sps 41.11
+step 2500/2500 | total 36.1526 | perc 31.7183 | pix 1.3066 | ce 4.5951 | align 1.2012 | sps 40.92
+saved veil_char_perceptual_n5_step00002500.pt | sample texts: [' Divi', 'ne Co', 'medy ', 'by Da']
+Training complete.
+terminate called without an active exception

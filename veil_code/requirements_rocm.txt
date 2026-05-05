@@ -1,0 +1,17 @@
+# Para MI300 / AMD ROCm. PaddleOCR NO funciona bien en ROCm — se omite.
+# BPB en Phase 2 se calcula via vocab head (no necesita OCR).
+# Para wall-clock con OCR real, correr eval por separado en CUDA o CPU.
+
+# torch hay que instalarlo con --index-url para ROCm:
+#   pip install torch --index-url https://download.pytorch.org/whl/rocm6.0
+# (la imagen de AMD Cloud típicamente ya lo trae preinstalado; verifica con
+#  `python -c "import torch; print(torch.version.hip)"`)
+
+transformers>=4.40.0
+datasets>=2.18.0
+Pillow>=10.0.0
+omegaconf>=2.3.0
+wandb>=0.16.0
+tqdm>=4.66.0
+numpy>=1.24.0
+einops>=0.7.0

@@ -1,0 +1,112 @@
+Pretrain pixel head: 13.10M params
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/root/veil_code/veil/data/dataset.py:69: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:206.)
+  img_tensor = torch.from_numpy(img_arr).float().unsqueeze(0) / 255.0
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2572 > 1024). Running this sequence through the model will result in indexing errors
+step 25/2500 | loss 0.7550 | sps 1.53
+step 50/2500 | loss 0.7613 | sps 34.16
+step 75/2500 | loss 0.7452 | sps 33.83
+step 100/2500 | loss 0.6451 | sps 33.36
+step 125/2500 | loss 0.5929 | sps 34.03
+step 150/2500 | loss 0.5451 | sps 33.45
+step 175/2500 | loss 0.5121 | sps 34.30
+step 200/2500 | loss 0.4878 | sps 34.27
+step 225/2500 | loss 0.4829 | sps 33.39
+step 250/2500 | loss 0.4743 | sps 33.66
+step 275/2500 | loss 0.4692 | sps 34.06
+step 300/2500 | loss 0.4665 | sps 34.27
+step 325/2500 | loss 0.4564 | sps 33.95
+step 350/2500 | loss 0.4599 | sps 33.44
+step 375/2500 | loss 0.4645 | sps 33.78
+step 400/2500 | loss 0.4801 | sps 34.03
+step 425/2500 | loss 0.4569 | sps 33.99
+step 450/2500 | loss 0.4669 | sps 33.86
+step 475/2500 | loss 0.4598 | sps 34.25
+step 500/2500 | loss 0.4568 | sps 34.42
+saved pretrain_pixel_n5_step00000500.pt
+step 525/2500 | loss 0.4549 | sps 31.64
+step 550/2500 | loss 0.4624 | sps 34.01
+step 575/2500 | loss 0.4577 | sps 33.33
+step 600/2500 | loss 0.4763 | sps 33.55
+step 625/2500 | loss 0.4584 | sps 31.82
+step 650/2500 | loss 0.4610 | sps 32.74
+step 675/2500 | loss 0.4677 | sps 33.74
+step 700/2500 | loss 0.4653 | sps 34.35
+step 725/2500 | loss 0.4594 | sps 32.55
+step 750/2500 | loss 0.4623 | sps 34.33
+step 775/2500 | loss 0.4504 | sps 33.67
+step 800/2500 | loss 0.4507 | sps 33.66
+step 825/2500 | loss 0.4576 | sps 33.84
+step 850/2500 | loss 0.4529 | sps 33.55
+step 875/2500 | loss 0.4541 | sps 34.02
+step 900/2500 | loss 0.4614 | sps 34.08
+step 925/2500 | loss 0.4655 | sps 34.45
+step 950/2500 | loss 0.4560 | sps 33.01
+step 975/2500 | loss 0.4497 | sps 34.39
+step 1000/2500 | loss 0.4557 | sps 33.56
+saved pretrain_pixel_n5_step00001000.pt
+step 1025/2500 | loss 0.4579 | sps 32.15
+step 1050/2500 | loss 0.4671 | sps 32.84
+step 1075/2500 | loss 0.4490 | sps 33.09
+step 1100/2500 | loss 0.4482 | sps 34.25
+step 1125/2500 | loss 0.4516 | sps 33.96
+step 1150/2500 | loss 0.4523 | sps 34.03
+step 1175/2500 | loss 0.4529 | sps 34.02
+step 1200/2500 | loss 0.4703 | sps 34.28
+step 1225/2500 | loss 0.4514 | sps 33.74
+step 1250/2500 | loss 0.4540 | sps 34.30
+step 1275/2500 | loss 0.4633 | sps 33.29
+step 1300/2500 | loss 0.4588 | sps 34.30
+step 1325/2500 | loss 0.4525 | sps 33.41
+step 1350/2500 | loss 0.4523 | sps 33.77
+step 1375/2500 | loss 0.4906 | sps 33.45
+step 1400/2500 | loss 0.4445 | sps 33.89
+step 1425/2500 | loss 0.4681 | sps 32.96
+step 1450/2500 | loss 0.4495 | sps 34.02
+step 1475/2500 | loss 0.4500 | sps 34.04
+step 1500/2500 | loss 0.4577 | sps 33.66
+saved pretrain_pixel_n5_step00001500.pt
+step 1525/2500 | loss 0.4712 | sps 32.15
+step 1550/2500 | loss 0.4476 | sps 33.54
+step 1575/2500 | loss 0.4464 | sps 35.02
+step 1600/2500 | loss 0.4515 | sps 33.23
+step 1625/2500 | loss 0.4449 | sps 33.62
+step 1650/2500 | loss 0.4523 | sps 34.39
+step 1675/2500 | loss 0.4512 | sps 33.62
+step 1700/2500 | loss 0.4534 | sps 34.08
+step 1725/2500 | loss 0.4455 | sps 32.93
+step 1750/2500 | loss 0.4567 | sps 34.23
+step 1775/2500 | loss 0.4481 | sps 33.49
+step 1800/2500 | loss 0.4788 | sps 34.77
+step 1825/2500 | loss 0.4489 | sps 34.05
+step 1850/2500 | loss 0.4452 | sps 34.83
+step 1875/2500 | loss 0.4608 | sps 33.98
+step 1900/2500 | loss 0.4582 | sps 32.83
+step 1925/2500 | loss 0.4545 | sps 34.65
+step 1950/2500 | loss 0.4508 | sps 34.60
+step 1975/2500 | loss 0.4468 | sps 34.50
+step 2000/2500 | loss 0.4576 | sps 33.55
+saved pretrain_pixel_n5_step00002000.pt
+step 2025/2500 | loss 0.4545 | sps 32.71
+step 2050/2500 | loss 0.4658 | sps 33.20
+step 2075/2500 | loss 0.4573 | sps 33.60
+step 2100/2500 | loss 0.4474 | sps 33.87
+step 2125/2500 | loss 0.4529 | sps 33.38
+step 2150/2500 | loss 0.4437 | sps 33.50
+step 2175/2500 | loss 0.4721 | sps 33.07
+step 2200/2500 | loss 0.4529 | sps 32.91
+step 2225/2500 | loss 0.4507 | sps 34.43
+step 2250/2500 | loss 0.4483 | sps 33.23
+step 2275/2500 | loss 0.4458 | sps 34.62
+step 2300/2500 | loss 0.4438 | sps 34.03
+step 2325/2500 | loss 0.4515 | sps 34.10
+step 2350/2500 | loss 0.4554 | sps 33.16
+step 2375/2500 | loss 0.4581 | sps 33.66
+step 2400/2500 | loss 0.4670 | sps 33.60
+step 2425/2500 | loss 0.4553 | sps 33.94
+step 2450/2500 | loss 0.4541 | sps 33.91
+step 2475/2500 | loss 0.4835 | sps 34.62
+step 2500/2500 | loss 0.4510 | sps 33.57
+saved pretrain_pixel_n5_step00002500.pt
+Pretrain complete.
+terminate called without an active exception

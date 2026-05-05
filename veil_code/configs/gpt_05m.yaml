@@ -1,0 +1,31 @@
+# Pareto baseline para VEIL N=20 — ~20x menos compute que gpt_10m
+# Transformer hidden 64, layers 4 → ~200K transformer + embed tied = ~3.4M
+# FLOPs por token ~20x menos que gpt_10m
+
+model:
+  type: gpt
+  vocab_size: 50257
+  context_len: 512
+  n_layers: 4
+  hidden_size: 64
+  n_heads: 4
+  ffn_dim: 256
+  dropout: 0.0
+
+data:
+  subset: sample-10BT
+  seed: 42
+
+training:
+  batch_size: 128
+  grad_accum: 1
+  total_steps: 2500
+  warmup_steps: 150
+  lr: 6.0e-4
+  weight_decay: 0.1
+  grad_clip: 1.0
+  mixed_precision: false
+  log_every: 25
+  ckpt_every: 500
+  wandb: true
+  wandb_project: veil-phase2

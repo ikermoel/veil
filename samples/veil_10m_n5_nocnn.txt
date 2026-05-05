@@ -1,0 +1,11 @@
+config: veil_10m_n5_nocnn
+n_blanks: 5
+canvas: 32x120
+use_cnn: False
+
+Layout per sample (top to bottom): GROUND_TRUTH, DRAFT, REFINED (if CNN)
+
+Sample 0: ' a huge brake upgrade.'
+Sample 1: ' The front and rear Rot'
+Sample 2: 'ora BBK brake packages'
+Sample 3: ' were the perfect solution because'

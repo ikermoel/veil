@@ -1,0 +1,174 @@
+"""VEIL char-level full training. Usa pixel head pre-entrenado.
+
+Loss: weighted MSE pixel + CE vocab (rescaladas).
+Genera samples PNG cada checkpoint para inspección visual.
+"""
+import math
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+from torch.utils.data import DataLoader
+from torch.optim.lr_scheduler import LambdaLR
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from veil.data.char_render import (
+    FineWebCharBlockDataset, collate_char_blocks, render_chars_to_array,
+    CHAR_VOCAB, CHAR_W, CHAR_H,
+)
+from veil.models.veil_char import VEILCharModel
+
+
+# === Config ===
+N_BLANKS = 5
+CONTEXT_LEN = 256
+HIDDEN = 256
+LAYERS = 6
+HEADS = 8
+FFN = 1024
+BATCH = 128
+STEPS = 2500
+WARMUP = 150
+LR = 6e-4
+WEIGHT_DECAY = 0.1
+ALPHA = 1.0     # peso del pixel MSE
+BETA = 0.5      # peso del CE char
+GAMMA = 5.0     # peso del MSE alignment (blank_hidden -> embed[target])
+TEXT_WEIGHT = 20.0
+LOG_EVERY = 25
+CKPT_EVERY = 500
+RUN_NAME = 'veil_char_n5'
+PRETRAIN_CKPT = '/root/veil_code/checkpoints/char_pretrain_n5_step00002500.pt'
+
+
+def weighted_mse(pred, target, w):
+    if w == 1.0:
+        return F.mse_loss(pred, target)
+    weights = 1.0 + (w - 1.0) * (1.0 - target)
+    return (weights * (pred - target) ** 2).mean()
+
+
+def dump_samples(model, device, out_path):
+    """Genera 4 samples del modelo en validation. Layout: GT | draft."""
+    model.eval()
+    ds = FineWebCharBlockDataset(n=N_BLANKS, context_len=CONTEXT_LEN, seed=42 + 11111)
+    loader = DataLoader(ds, batch_size=4, collate_fn=collate_char_blocks)
+    batch = next(iter(loader))
+    ctx = batch['context_ids'].to(device)
+    target_img = batch['target_image']
+    target_ids = batch['target_ids']
+
+    with torch.no_grad():
+        out = model(ctx)
+    draft = out.draft_image.cpu().clamp(0, 1)
+
+    H, W = target_img.shape[2], target_img.shape[3]
+    canvas = np.full((H * 2 * 4 + 4 * 3, W), 200, dtype=np.uint8)
+    texts = []
+    for i in range(4):
+        y0 = i * (2 * H + 4)
+        canvas[y0:y0 + H, :] = (target_img[i, 0].numpy() * 255).astype(np.uint8)
+        canvas[y0 + H:y0 + 2 * H, :] = (draft[i, 0].numpy() * 255).astype(np.uint8)
+        text = ''.join(chr(t) if 32 <= t < 127 else '.' for t in target_ids[i].tolist())
+        texts.append(text)
+
+    Image.fromarray(canvas, 'L').save(out_path)
+    model.train()
+    return texts
+
+
+def main():
+    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+    samples_dir = Path('/root/veil_code/samples')
+    samples_dir.mkdir(parents=True, exist_ok=True)
+    ckpt_dir = Path('/root/veil_code/checkpoints')
+    ckpt_dir.mkdir(parents=True, exist_ok=True)
+
+    pretrain_path = Path(PRETRAIN_CKPT) if Path(PRETRAIN_CKPT).exists() else None
+    model = VEILCharModel(
+        n_blanks=N_BLANKS, context_len=CONTEXT_LEN,
+        n_layers=LAYERS, hidden_size=HIDDEN, n_heads=HEADS, ffn_dim=FFN,
+        use_vocab_head=True, pretrained_pixel_path=pretrain_path,
+    ).to(device)
+
+    # CONGELAR pixel head, pixel_input_ln y char embeddings.
+    for p in model.pixel_head.parameters():
+        p.requires_grad = False
+    for p in model.pixel_input_ln.parameters():
+        p.requires_grad = False
+    model.transformer.tok_embed.weight.requires_grad = False
+    print('[veil_char] frozen: pixel_head + pixel_input_ln + tok_embed')
+
+    print('Params:', {k: f'{v/1e6:.2f}M' for k, v in model.num_params().items()})
+    print(f'Trainable params: {sum(p.numel() for p in model.parameters() if p.requires_grad)/1e6:.2f}M')
+
+    trainable_params = [p for p in model.parameters() if p.requires_grad]
+    optimizer = torch.optim.AdamW(trainable_params, lr=LR, betas=(0.9, 0.95), weight_decay=WEIGHT_DECAY)
+
+    def lr_lambda(step):
+        if step < WARMUP:
+            return step / max(1, WARMUP)
+        progress = (step - WARMUP) / max(1, STEPS - WARMUP)
+        return 0.1 + 0.9 * 0.5 * (1 + math.cos(math.pi * progress))
+    scheduler = LambdaLR(optimizer, lr_lambda)
+
+    ds = FineWebCharBlockDataset(n=N_BLANKS, context_len=CONTEXT_LEN, seed=42)
+    loader = DataLoader(ds, batch_size=BATCH, collate_fn=collate_char_blocks, num_workers=0)
+    iterator = iter(loader)
+
+    model.train()
+    t0 = time.time()
+    for step in range(1, STEPS + 1):
+        try:
+            batch = next(iterator)
+        except StopIteration:
+            iterator = iter(loader)
+            batch = next(iterator)
+
+        ctx = batch['context_ids'].to(device)
+        target_ids = batch['target_ids'].to(device)
+        target_img = batch['target_image'].to(device)
+
+        out = model(ctx)
+        pixel_loss = weighted_mse(out.draft_image, target_img, TEXT_WEIGHT)
+        B, N, V = out.vocab_logits.shape
+        ce_loss = F.cross_entropy(out.vocab_logits.reshape(B * N, V), target_ids.reshape(B * N))
+        with torch.no_grad():
+            target_embeds = model.pixel_input_ln(model.transformer.tok_embed(target_ids))
+        align_loss = F.mse_loss(out.blank_hiddens, target_embeds)
+        loss = ALPHA * pixel_loss + BETA * ce_loss + GAMMA * align_loss
+
+        optimizer.zero_grad(set_to_none=True)
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+        optimizer.step()
+        scheduler.step()
+
+        if step % LOG_EVERY == 0:
+            elapsed = time.time() - t0
+            sps = LOG_EVERY / elapsed
+            t0 = time.time()
+            print(f'step {step}/{STEPS} | total {loss.item():.4f} | pix {pixel_loss.item():.4f} | ce {ce_loss.item():.4f} | align {align_loss.item():.4f} | sps {sps:.2f}', flush=True)
+
+        if step % CKPT_EVERY == 0 or step == STEPS:
+            ckpt_path = ckpt_dir / f'{RUN_NAME}_step{step:08d}.pt'
+            torch.save({
+                'model': model.state_dict(),
+                'step': step,
+            }, ckpt_path)
+            sample_path = samples_dir / f'{RUN_NAME}_step{step:08d}.png'
+            texts = dump_samples(model, device, sample_path)
+            print(f'saved {ckpt_path.name} | sample texts: {texts}', flush=True)
+
+    print('Training complete.')
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,40 @@
+# Smoke test B — texto BLANCO sobre fondo NEGRO (rendering invertido)
+# Sin weighting: la mayoría de píxeles ahora son texto, no fondo, eliminando el
+# incentivo trivial de "predecir fondo".
+
+model:
+  type: veil
+  vocab_size: 50257
+  context_len: 512
+  n_blanks: 5
+  n_layers: 6
+  hidden_size: 256
+  n_heads: 8
+  ffn_dim: 1024
+  cnn_blocks: 4
+  cnn_channels: 64
+  pixel_head_channels: 64
+  use_cnn: true
+  use_vocab_head: true
+  dropout: 0.0
+
+data:
+  subset: sample-10BT
+  seed: 42
+  invert_render: true
+
+training:
+  batch_size: 128
+  grad_accum: 1
+  total_steps: 2500
+  warmup_steps: 150
+  lr: 6.0e-4
+  weight_decay: 0.1
+  grad_clip: 1.0
+  alpha: 1.0
+  beta: 1.0
+  text_weight: 1.0
+  mixed_precision: false
+  log_every: 25
+  ckpt_every: 500
+  wandb: false

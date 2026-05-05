@@ -1,0 +1,576 @@
+
+========== configs/gpt_10m.yaml ==========
+=== Training gpt_10m ===
+Device: cuda | dtype: torch.float32
+Params: {'total': '17.72M'}
+Resumed from gpt_10m_step00000500.pt at step 500
+wandb init failed: No API key configured. Use `wandb login` to log in.; continuing without wandb
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2572 > 1024). Running this sequence through the model will result in indexing errors
+step 525/2500 | loss 6.1075 | sps 1.05
+step 550/2500 | loss 5.8220 | sps 3.12
+step 575/2500 | loss 5.9926 | sps 3.11
+step 600/2500 | loss 5.7301 | sps 3.12
+step 625/2500 | loss 5.6230 | sps 3.08
+step 650/2500 | loss 5.8188 | sps 3.10
+step 675/2500 | loss 5.7635 | sps 3.11
+step 700/2500 | loss 5.7638 | sps 3.10
+step 725/2500 | loss 5.7170 | sps 3.11
+step 750/2500 | loss 5.5243 | sps 3.13
+step 775/2500 | loss 5.4645 | sps 3.12
+step 800/2500 | loss 5.6481 | sps 3.13
+step 825/2500 | loss 5.5864 | sps 3.14
+step 850/2500 | loss 5.6093 | sps 3.11
+step 875/2500 | loss 5.6072 | sps 3.12
+step 900/2500 | loss 5.5025 | sps 3.11
+step 925/2500 | loss 5.4788 | sps 3.12
+step 950/2500 | loss 5.6502 | sps 3.12
+step 975/2500 | loss 5.4278 | sps 3.12
+step 1000/2500 | loss 5.4150 | sps 3.10
+saved gpt_10m_step00001000.pt
+step 1025/2500 | loss 5.4585 | sps 3.03
+step 1050/2500 | loss 5.5009 | sps 3.09
+step 1075/2500 | loss 5.4030 | sps 3.10
+step 1100/2500 | loss 5.4197 | sps 3.10
+step 1125/2500 | loss 5.4039 | sps 3.08
+step 1150/2500 | loss 5.4349 | sps 3.10
+step 1175/2500 | loss 5.5436 | sps 3.10
+step 1200/2500 | loss 5.3839 | sps 3.09
+step 1225/2500 | loss 5.2883 | sps 3.11
+step 1250/2500 | loss 5.3706 | sps 3.12
+step 1275/2500 | loss 5.0754 | sps 3.09
+step 1300/2500 | loss 5.2754 | sps 3.14
+step 1325/2500 | loss 5.4046 | sps 3.12
+step 1350/2500 | loss 5.4033 | sps 3.13
+step 1375/2500 | loss 5.3178 | sps 3.12
+step 1400/2500 | loss 5.1651 | sps 3.12
+step 1425/2500 | loss 5.2541 | sps 3.12
+step 1450/2500 | loss 5.2077 | sps 3.12
+step 1475/2500 | loss 5.2060 | sps 3.12
+step 1500/2500 | loss 5.2884 | sps 3.13
+saved gpt_10m_step00001500.pt
+step 1525/2500 | loss 5.3071 | sps 3.07
+step 1550/2500 | loss 5.2961 | sps 3.13
+step 1575/2500 | loss 5.1809 | sps 3.14
+step 1600/2500 | loss 5.1094 | sps 3.14
+step 1625/2500 | loss 5.4061 | sps 3.13
+step 1650/2500 | loss 5.1721 | sps 3.14
+step 1675/2500 | loss 5.1104 | sps 3.14
+step 1700/2500 | loss 5.3082 | sps 3.12
+step 1725/2500 | loss 5.1123 | sps 3.11
+step 1750/2500 | loss 5.0177 | sps 3.11
+step 1775/2500 | loss 5.1345 | sps 3.12
+step 1800/2500 | loss 5.0456 | sps 3.13
+step 1825/2500 | loss 5.0210 | sps 3.12
+step 1850/2500 | loss 5.0735 | sps 3.13
+step 1875/2500 | loss 5.1548 | sps 3.14
+step 1900/2500 | loss 4.9327 | sps 3.11
+step 1925/2500 | loss 5.1292 | sps 3.13
+step 1950/2500 | loss 5.0529 | sps 3.12
+step 1975/2500 | loss 5.0565 | sps 3.12
+step 2000/2500 | loss 5.1027 | sps 3.14
+saved gpt_10m_step00002000.pt
+step 2025/2500 | loss 5.0525 | sps 3.05
+step 2050/2500 | loss 5.1228 | sps 3.14
+step 2075/2500 | loss 4.9616 | sps 3.10
+step 2100/2500 | loss 5.1993 | sps 3.12
+step 2125/2500 | loss 5.0156 | sps 3.12
+step 2150/2500 | loss 5.0956 | sps 3.10
+step 2175/2500 | loss 5.1297 | sps 3.12
+step 2200/2500 | loss 5.1814 | sps 3.14
+step 2225/2500 | loss 5.2561 | sps 3.12
+step 2250/2500 | loss 5.2261 | sps 3.13
+step 2275/2500 | loss 5.2074 | sps 3.15
+step 2300/2500 | loss 5.0172 | sps 3.13
+step 2325/2500 | loss 5.0969 | sps 3.14
+step 2350/2500 | loss 5.0258 | sps 3.13
+step 2375/2500 | loss 5.0948 | sps 3.12
+step 2400/2500 | loss 4.8607 | sps 3.11
+step 2425/2500 | loss 5.0506 | sps 3.11
+step 2450/2500 | loss 5.0235 | sps 3.12
+step 2475/2500 | loss 5.1203 | sps 3.11
+step 2500/2500 | loss 5.0243 | sps 3.11
+saved gpt_10m_step00002500.pt
+Training complete.
+OK configs/gpt_10m.yaml en 660.2s
+
+========== configs/parallel_10m_n4.yaml ==========
+=== Training parallel_10m_n4 ===
+Device: cuda | dtype: torch.float32
+Params: {'total': '17.72M'}
+wandb init failed: No API key configured. Use `wandb login` to log in.; continuing without wandb
+/root/veil_code/veil/data/dataset.py:67: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:206.)
+  img_tensor = torch.from_numpy(img_arr).float().unsqueeze(0) / 255.0
+step 25/2500 | loss 10.3690 | sps 5.39
+step 50/2500 | loss 9.5703 | sps 9.48
+step 75/2500 | loss 8.7512 | sps 10.13
+step 100/2500 | loss 7.6343 | sps 10.16
+step 125/2500 | loss 7.6984 | sps 10.16
+step 150/2500 | loss 7.4967 | sps 10.13
+step 175/2500 | loss 8.0405 | sps 10.17
+step 200/2500 | loss 8.3193 | sps 10.16
+step 225/2500 | loss 7.6576 | sps 10.16
+step 250/2500 | loss 7.7096 | sps 10.07
+step 275/2500 | loss 7.7808 | sps 10.16
+step 300/2500 | loss 7.2420 | sps 10.16
+step 325/2500 | loss 8.4873 | sps 10.15
+step 350/2500 | loss 7.6396 | sps 10.10
+step 375/2500 | loss 7.6209 | sps 10.16
+step 400/2500 | loss 8.6214 | sps 10.03
+step 425/2500 | loss 8.2038 | sps 9.99
+step 450/2500 | loss 7.3519 | sps 10.00
+step 475/2500 | loss 7.6773 | sps 10.11
+step 500/2500 | loss 8.1567 | sps 10.19
+saved parallel_10m_n4_step00000500.pt
+step 525/2500 | loss 7.3348 | sps 9.35
+step 550/2500 | loss 7.9470 | sps 10.10
+step 575/2500 | loss 7.3730 | sps 10.10
+step 600/2500 | loss 7.9376 | sps 10.14
+step 625/2500 | loss 7.6530 | sps 10.04
+step 650/2500 | loss 8.5102 | sps 10.13
+step 675/2500 | loss 7.7654 | sps 10.21
+step 700/2500 | loss 7.3247 | sps 10.04
+step 725/2500 | loss 8.2386 | sps 9.97
+step 750/2500 | loss 8.4877 | sps 9.97
+step 775/2500 | loss 7.8834 | sps 10.03
+step 800/2500 | loss 8.2765 | sps 10.05
+step 825/2500 | loss 7.9055 | sps 10.13
+step 850/2500 | loss 7.6917 | sps 10.13
+step 875/2500 | loss 8.1116 | sps 10.14
+step 900/2500 | loss 7.9571 | sps 10.03
+step 925/2500 | loss 8.3633 | sps 10.10
+step 950/2500 | loss 8.4300 | sps 10.07
+step 975/2500 | loss 7.7973 | sps 10.09
+step 1000/2500 | loss 7.8400 | sps 10.09
+saved parallel_10m_n4_step00001000.pt
+step 1025/2500 | loss 8.0579 | sps 9.41
+step 1050/2500 | loss 7.6858 | sps 10.10
+step 1075/2500 | loss 7.8340 | sps 10.09
+step 1100/2500 | loss 7.1583 | sps 10.14
+step 1125/2500 | loss 8.2069 | sps 10.19
+step 1150/2500 | loss 7.5848 | sps 10.03
+step 1175/2500 | loss 8.1506 | sps 10.04
+step 1200/2500 | loss 7.6966 | sps 10.11
+step 1225/2500 | loss 7.8190 | sps 10.14
+step 1250/2500 | loss 7.7845 | sps 10.08
+step 1275/2500 | loss 7.4035 | sps 10.06
+step 1300/2500 | loss 7.7085 | sps 10.13
+step 1325/2500 | loss 7.6300 | sps 10.10
+step 1350/2500 | loss 8.1495 | sps 10.10
+step 1375/2500 | loss 7.4947 | sps 10.02
+step 1400/2500 | loss 8.3266 | sps 9.98
+step 1425/2500 | loss 7.3324 | sps 10.21
+step 1450/2500 | loss 7.6157 | sps 10.15
+step 1475/2500 | loss 7.0406 | sps 10.03
+step 1500/2500 | loss 7.8072 | sps 10.06
+saved parallel_10m_n4_step00001500.pt
+step 1525/2500 | loss 8.3706 | sps 9.47
+step 1550/2500 | loss 8.3845 | sps 10.06
+step 1575/2500 | loss 7.0226 | sps 10.08
+step 1600/2500 | loss 7.6872 | sps 10.01
+step 1625/2500 | loss 7.7075 | sps 10.12
+step 1650/2500 | loss 7.1909 | sps 10.06
+step 1675/2500 | loss 8.0748 | sps 10.10
+step 1700/2500 | loss 7.3693 | sps 10.07
+step 1725/2500 | loss 7.6632 | sps 10.04
+step 1750/2500 | loss 7.6403 | sps 10.03
+step 1775/2500 | loss 7.4310 | sps 10.08
+step 1800/2500 | loss 8.0025 | sps 10.16
+step 1825/2500 | loss 7.4522 | sps 10.02
+step 1850/2500 | loss 7.4089 | sps 10.03
+step 1875/2500 | loss 7.3954 | sps 10.03
+step 1900/2500 | loss 7.4636 | sps 10.15
+step 1925/2500 | loss 6.8060 | sps 10.14
+step 1950/2500 | loss 7.3965 | sps 10.06
+step 1975/2500 | loss 7.6551 | sps 10.09
+step 2000/2500 | loss 7.7126 | sps 10.09
+saved parallel_10m_n4_step00002000.pt
+step 2025/2500 | loss 7.9392 | sps 9.51
+step 2050/2500 | loss 7.8283 | sps 9.95
+step 2075/2500 | loss 8.4330 | sps 10.02
+step 2100/2500 | loss 7.6285 | sps 10.12
+step 2125/2500 | loss 7.5495 | sps 10.13
+step 2150/2500 | loss 7.2201 | sps 10.03
+step 2175/2500 | loss 8.1376 | sps 10.10
+step 2200/2500 | loss 7.2950 | sps 10.07
+step 2225/2500 | loss 7.8375 | sps 10.14
+step 2250/2500 | loss 9.2985 | sps 10.11
+step 2275/2500 | loss 6.8879 | sps 10.13
+step 2300/2500 | loss 7.6626 | sps 10.27
+step 2325/2500 | loss 7.5864 | sps 10.06
+step 2350/2500 | loss 7.5500 | sps 10.02
+step 2375/2500 | loss 7.4554 | sps 10.15
+step 2400/2500 | loss 7.8434 | sps 10.23
+step 2425/2500 | loss 7.5447 | sps 10.20
+step 2450/2500 | loss 7.7590 | sps 10.11
+step 2475/2500 | loss 7.7076 | sps 10.08
+step 2500/2500 | loss 7.4812 | sps 10.03
+saved parallel_10m_n4_step00002500.pt
+Training complete.
+OK configs/parallel_10m_n4.yaml en 251.0s
+
+========== configs/parallel_10m_n5.yaml ==========
+=== Training parallel_10m_n5 ===
+Device: cuda | dtype: torch.float32
+Params: {'total': '17.72M'}
+wandb init failed: No API key configured. Use `wandb login` to log in.; continuing without wandb
+step 25/2500 | loss 10.2979 | sps 5.32
+step 50/2500 | loss 9.5356 | sps 9.30
+step 75/2500 | loss 8.3983 | sps 9.70
+step 100/2500 | loss 7.5703 | sps 9.73
+step 125/2500 | loss 7.9178 | sps 9.61
+step 150/2500 | loss 8.2147 | sps 9.72
+step 175/2500 | loss 7.9159 | sps 9.74
+step 200/2500 | loss 7.7060 | sps 9.75
+step 225/2500 | loss 7.6482 | sps 9.65
+step 250/2500 | loss 7.8486 | sps 9.74
+step 275/2500 | loss 7.3036 | sps 9.67
+step 300/2500 | loss 7.6163 | sps 9.79
+step 325/2500 | loss 7.4384 | sps 9.65
+step 350/2500 | loss 8.0549 | sps 9.71
+step 375/2500 | loss 8.1567 | sps 9.74
+step 400/2500 | loss 8.2113 | sps 9.70
+step 425/2500 | loss 7.7153 | sps 9.60
+step 450/2500 | loss 8.3068 | sps 9.63
+step 475/2500 | loss 7.9569 | sps 9.66
+step 500/2500 | loss 7.7027 | sps 9.72
+saved parallel_10m_n5_step00000500.pt
+step 525/2500 | loss 8.1462 | sps 8.99
+step 550/2500 | loss 7.9585 | sps 9.73
+step 575/2500 | loss 7.8941 | sps 9.69
+step 600/2500 | loss 8.6413 | sps 9.63
+step 625/2500 | loss 7.8529 | sps 9.66
+step 650/2500 | loss 7.9343 | sps 9.64
+step 675/2500 | loss 8.4494 | sps 9.72
+step 700/2500 | loss 7.9972 | sps 9.63
+step 725/2500 | loss 7.7868 | sps 9.65
+step 750/2500 | loss 8.2793 | sps 9.73
+step 775/2500 | loss 7.3248 | sps 9.67
+step 800/2500 | loss 7.9260 | sps 9.66
+step 825/2500 | loss 7.6875 | sps 9.68
+step 850/2500 | loss 7.3895 | sps 9.70
+step 875/2500 | loss 7.8276 | sps 9.72
+step 900/2500 | loss 8.2902 | sps 9.70
+step 925/2500 | loss 7.6843 | sps 9.69
+step 950/2500 | loss 8.1999 | sps 9.66
+step 975/2500 | loss 7.4117 | sps 9.75
+step 1000/2500 | loss 7.6853 | sps 9.59
+saved parallel_10m_n5_step00001000.pt
+step 1025/2500 | loss 7.5849 | sps 9.06
+step 1050/2500 | loss 8.5151 | sps 9.65
+step 1075/2500 | loss 7.2056 | sps 9.62
+step 1100/2500 | loss 7.6240 | sps 9.64
+step 1125/2500 | loss 8.2164 | sps 9.67
+step 1150/2500 | loss 7.6733 | sps 9.65
+step 1175/2500 | loss 7.7284 | sps 9.71
+step 1200/2500 | loss 7.7371 | sps 9.63
+step 1225/2500 | loss 7.4190 | sps 9.65
+step 1250/2500 | loss 7.2461 | sps 9.69
+step 1275/2500 | loss 8.0942 | sps 9.62
+step 1300/2500 | loss 7.6593 | sps 9.70
+step 1325/2500 | loss 7.3546 | sps 9.68
+step 1350/2500 | loss 9.2340 | sps 9.67
+step 1375/2500 | loss 8.6958 | sps 9.65
+step 1400/2500 | loss 7.6242 | sps 9.71
+step 1425/2500 | loss 8.0162 | sps 9.64
+step 1450/2500 | loss 7.7954 | sps 9.73
+step 1475/2500 | loss 7.3117 | sps 9.61
+step 1500/2500 | loss 7.5402 | sps 9.68
+saved parallel_10m_n5_step00001500.pt
+step 1525/2500 | loss 8.1906 | sps 9.05
+step 1550/2500 | loss 7.4250 | sps 9.73
+step 1575/2500 | loss 7.3384 | sps 9.70
+step 1600/2500 | loss 7.7896 | sps 9.62
+step 1625/2500 | loss 7.6222 | sps 9.59
+step 1650/2500 | loss 7.9502 | sps 9.64
+step 1675/2500 | loss 7.3954 | sps 9.63
+step 1700/2500 | loss 7.6556 | sps 9.65
+step 1725/2500 | loss 7.1533 | sps 9.64
+step 1750/2500 | loss 7.5160 | sps 9.70
+step 1775/2500 | loss 7.7567 | sps 9.62
+step 1800/2500 | loss 9.1019 | sps 9.74
+step 1825/2500 | loss 7.0645 | sps 9.75
+step 1850/2500 | loss 7.1476 | sps 9.81
+step 1875/2500 | loss 7.9670 | sps 9.63
+step 1900/2500 | loss 7.5465 | sps 9.66
+step 1925/2500 | loss 7.4300 | sps 9.73
+step 1950/2500 | loss 7.4208 | sps 9.78
+step 1975/2500 | loss 7.0287 | sps 9.69
+step 2000/2500 | loss 7.6956 | sps 9.67
+saved parallel_10m_n5_step00002000.pt
+step 2025/2500 | loss 8.2865 | sps 9.11
+step 2050/2500 | loss 8.0068 | sps 9.60
+step 2075/2500 | loss 7.9872 | sps 9.69
+step 2100/2500 | loss 7.2232 | sps 9.68
+step 2125/2500 | loss 6.8912 | sps 9.63
+step 2150/2500 | loss 7.3536 | sps 9.61
+step 2175/2500 | loss 7.7729 | sps 9.67
+step 2200/2500 | loss 7.0707 | sps 9.63
+step 2225/2500 | loss 7.8301 | sps 9.66
+step 2250/2500 | loss 7.6940 | sps 9.57
+step 2275/2500 | loss 7.3310 | sps 9.73
+step 2300/2500 | loss 7.3243 | sps 9.67
+step 2325/2500 | loss 7.4661 | sps 9.68
+step 2350/2500 | loss 7.7386 | sps 9.60
+step 2375/2500 | loss 8.0601 | sps 9.63
+step 2400/2500 | loss 7.8851 | sps 9.74
+step 2425/2500 | loss 7.4066 | sps 9.69
+step 2450/2500 | loss 7.6196 | sps 9.62
+step 2475/2500 | loss 8.1737 | sps 9.74
+step 2500/2500 | loss 7.7171 | sps 9.70
+saved parallel_10m_n5_step00002500.pt
+Training complete.
+OK configs/parallel_10m_n5.yaml en 261.7s
+
+========== configs/parallel_10m_n20.yaml ==========
+=== Training parallel_10m_n20 ===
+Device: cuda | dtype: torch.float32
+Params: {'total': '17.73M'}
+wandb init failed: No API key configured. Use `wandb login` to log in.; continuing without wandb
+step 25/2500 | loss 10.3147 | sps 4.11
+step 50/2500 | loss 9.4300 | sps 6.50
+step 75/2500 | loss 8.2159 | sps 6.61
+step 100/2500 | loss 8.1221 | sps 6.62
+step 125/2500 | loss 7.8010 | sps 6.59
+step 150/2500 | loss 8.4385 | sps 6.58
+step 175/2500 | loss 7.7275 | sps 6.56
+step 200/2500 | loss 8.0554 | sps 6.48
+step 225/2500 | loss 7.3143 | sps 6.60
+step 250/2500 | loss 7.5948 | sps 6.61
+step 275/2500 | loss 8.0969 | sps 6.58
+step 300/2500 | loss 7.7248 | sps 6.65
+step 325/2500 | loss 7.6529 | sps 6.59
+step 350/2500 | loss 7.7726 | sps 6.54
+step 375/2500 | loss 8.1252 | sps 6.62
+step 400/2500 | loss 7.9869 | sps 6.60
+step 425/2500 | loss 7.7595 | sps 6.61
+step 450/2500 | loss 8.6202 | sps 6.66
+step 475/2500 | loss 7.7089 | sps 6.66
+step 500/2500 | loss 7.9544 | sps 6.70
+saved parallel_10m_n20_step00000500.pt
+step 525/2500 | loss 7.3176 | sps 6.35
+step 550/2500 | loss 7.6889 | sps 6.55
+step 575/2500 | loss 7.4327 | sps 6.65
+step 600/2500 | loss 7.9956 | sps 6.59
+step 625/2500 | loss 7.5013 | sps 6.60
+step 650/2500 | loss 7.9198 | sps 6.58
+step 675/2500 | loss 7.9116 | sps 6.57
+step 700/2500 | loss 7.2496 | sps 6.61
+step 725/2500 | loss 8.0572 | sps 6.60
+step 750/2500 | loss 7.4648 | sps 6.60
+step 775/2500 | loss 7.6362 | sps 6.61
+step 800/2500 | loss 7.6782 | sps 6.59
+step 825/2500 | loss 7.7860 | sps 6.60
+step 850/2500 | loss 7.4571 | sps 6.64
+step 875/2500 | loss 7.0642 | sps 6.55
+step 900/2500 | loss 7.8556 | sps 6.66
+step 925/2500 | loss 7.9554 | sps 6.59
+step 950/2500 | loss 8.0917 | sps 6.53
+step 975/2500 | loss 7.8070 | sps 6.50
+step 1000/2500 | loss 7.7468 | sps 6.47
+saved parallel_10m_n20_step00001000.pt
+step 1025/2500 | loss 7.8246 | sps 6.35
+step 1050/2500 | loss 7.5875 | sps 6.58
+step 1075/2500 | loss 7.6926 | sps 6.55
+step 1100/2500 | loss 7.9576 | sps 6.53
+step 1125/2500 | loss 7.7375 | sps 6.58
+step 1150/2500 | loss 7.7157 | sps 6.62
+step 1175/2500 | loss 7.7561 | sps 6.68
+step 1200/2500 | loss 7.3124 | sps 6.56
+step 1225/2500 | loss 7.7064 | sps 6.62
+step 1250/2500 | loss 7.5915 | sps 6.58
+step 1275/2500 | loss 7.3507 | sps 6.55
+step 1300/2500 | loss 7.8917 | sps 6.62
+step 1325/2500 | loss 7.6893 | sps 6.59
+step 1350/2500 | loss 7.6986 | sps 6.59
+step 1375/2500 | loss 7.5476 | sps 6.64
+step 1400/2500 | loss 7.9423 | sps 6.51
+step 1425/2500 | loss 8.2374 | sps 6.60
+step 1450/2500 | loss 7.8256 | sps 6.55
+step 1475/2500 | loss 8.0441 | sps 6.54
+step 1500/2500 | loss 7.8462 | sps 6.54
+saved parallel_10m_n20_step00001500.pt
+step 1525/2500 | loss 7.9172 | sps 6.28
+step 1550/2500 | loss 7.7559 | sps 6.53
+step 1575/2500 | loss 7.3919 | sps 6.58
+step 1600/2500 | loss 7.6355 | sps 6.52
+step 1625/2500 | loss 7.9846 | sps 6.64
+step 1650/2500 | loss 7.8381 | sps 6.57
+step 1675/2500 | loss 7.5852 | sps 6.61
+step 1700/2500 | loss 7.7774 | sps 6.57
+step 1725/2500 | loss 7.7986 | sps 6.53
+step 1750/2500 | loss 7.6707 | sps 6.61
+step 1775/2500 | loss 7.4498 | sps 6.52
+step 1800/2500 | loss 7.4457 | sps 6.59
+step 1825/2500 | loss 7.5777 | sps 6.57
+step 1850/2500 | loss 8.1346 | sps 6.49
+step 1875/2500 | loss 7.3146 | sps 6.59
+step 1900/2500 | loss 8.0166 | sps 6.60
+step 1925/2500 | loss 7.5928 | sps 6.51
+step 1950/2500 | loss 7.6177 | sps 6.63
+step 1975/2500 | loss 7.2893 | sps 6.52
+step 2000/2500 | loss 6.9807 | sps 6.53
+saved parallel_10m_n20_step00002000.pt
+step 2025/2500 | loss 7.5880 | sps 6.36
+step 2050/2500 | loss 7.3943 | sps 6.56
+step 2075/2500 | loss 7.5722 | sps 6.57
+step 2100/2500 | loss 7.4569 | sps 6.54
+step 2125/2500 | loss 7.6212 | sps 6.56
+step 2150/2500 | loss 7.8525 | sps 6.61
+step 2175/2500 | loss 7.2600 | sps 6.56
+step 2200/2500 | loss 6.9924 | sps 6.62
+step 2225/2500 | loss 7.3305 | sps 6.68
+step 2250/2500 | loss 7.5066 | sps 6.51
+step 2275/2500 | loss 8.3901 | sps 6.58
+step 2300/2500 | loss 7.7010 | sps 6.65
+step 2325/2500 | loss 7.5487 | sps 6.56
+step 2350/2500 | loss 8.2873 | sps 6.56
+step 2375/2500 | loss 7.7468 | sps 6.52
+step 2400/2500 | loss 7.8316 | sps 6.57
+step 2425/2500 | loss 7.0578 | sps 6.64
+step 2450/2500 | loss 7.4271 | sps 6.59
+step 2475/2500 | loss 7.7139 | sps 6.61
+step 2500/2500 | loss 7.4007 | sps 6.55
+saved parallel_10m_n20_step00002500.pt
+Training complete.
+OK configs/parallel_10m_n20.yaml en 383.1s
+
+========== configs/veil_10m_n5_nocnn.yaml ==========
+=== Training veil_10m_n5_nocnn ===
+Device: cuda | dtype: torch.float32
+FAIL configs/veil_10m_n5_nocnn.yaml: canvas_w 128 no divisible por n_blanks 5
+Traceback (most recent call last):
+  File "/root/veil_code/scripts/train_all_phase2.py", line 37, in main
+    train(cfg)
+  File "/root/veil_code/veil/training/loop.py", line 117, in train
+    model = build_model(cfg).to(device)
+            ^^^^^^^^^^^^^^^^
+  File "/root/veil_code/veil/models/baselines.py", line 123, in build_model
+    return VEILModel(
+           ^^^^^^^^^^
+  File "/root/veil_code/veil/models/veil.py", line 64, in __init__
+    self.pixel_head = PixelHead(
+                      ^^^^^^^^^^
+  File "/root/veil_code/veil/models/pixel_head.py", line 67, in __init__
+    assert slice_w * n_blanks == self.canvas_w, (
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: canvas_w 128 no divisible por n_blanks 5
+
+========== configs/veil_10m_n5.yaml ==========
+=== Training veil_10m_n5 ===
+Device: cuda | dtype: torch.float32
+FAIL configs/veil_10m_n5.yaml: canvas_w 128 no divisible por n_blanks 5
+Traceback (most recent call last):
+  File "/root/veil_code/scripts/train_all_phase2.py", line 37, in main
+    train(cfg)
+  File "/root/veil_code/veil/training/loop.py", line 117, in train
+    model = build_model(cfg).to(device)
+            ^^^^^^^^^^^^^^^^
+  File "/root/veil_code/veil/models/baselines.py", line 123, in build_model
+    return VEILModel(
+           ^^^^^^^^^^
+  File "/root/veil_code/veil/models/veil.py", line 64, in __init__
+    self.pixel_head = PixelHead(
+                      ^^^^^^^^^^
+  File "/root/veil_code/veil/models/pixel_head.py", line 67, in __init__
+    assert slice_w * n_blanks == self.canvas_w, (
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: canvas_w 128 no divisible por n_blanks 5
+
+========== configs/veil_10m_n20_nocnn.yaml ==========
+=== Training veil_10m_n20_nocnn ===
+Device: cuda | dtype: torch.float32
+Params: {'transformer': '17.73M', 'pixel_head': '0.24M', 'vocab_head': '12.87M', 'cnn': '0.00M', 'total': '30.84M'}
+wandb init failed: No API key configured. Use `wandb login` to log in.; continuing without wandb
+step 25/2500 | loss 10.5722 | sps 4.06
+step 50/2500 | loss 9.6632 | sps 6.37
+step 75/2500 | loss 8.4024 | sps 6.60
+step 100/2500 | loss 8.2388 | sps 6.56
+step 125/2500 | loss 7.9107 | sps 6.47
+step 150/2500 | loss 8.3771 | sps 6.56
+step 175/2500 | loss 7.8328 | sps 6.49
+step 200/2500 | loss 8.1733 | sps 6.53
+step 225/2500 | loss 7.4274 | sps 6.58
+step 250/2500 | loss 7.6866 | sps 6.54
+step 275/2500 | loss 8.2239 | sps 6.53
+step 300/2500 | loss 7.8403 | sps 6.58
+step 325/2500 | loss 7.7609 | sps 6.46
+step 350/2500 | loss 7.8780 | sps 6.50
+step 375/2500 | loss 8.2607 | sps 6.49
+step 400/2500 | loss 8.0810 | sps 6.58
+step 425/2500 | loss 7.8868 | sps 6.52
+step 450/2500 | loss 8.6985 | sps 6.46
+step 475/2500 | loss 7.8326 | sps 6.60
+step 500/2500 | loss 8.0420 | sps 6.61
+saved veil_10m_n20_nocnn_step00000500.pt
+step 525/2500 | loss 7.4157 | sps 6.19
+step 550/2500 | loss 7.7883 | sps 6.51
+step 575/2500 | loss 7.5276 | sps 6.50
+step 600/2500 | loss 8.0944 | sps 6.59
+step 625/2500 | loss 7.6048 | sps 6.52
+step 650/2500 | loss 8.0324 | sps 6.49
+step 675/2500 | loss 8.0147 | sps 6.56
+step 700/2500 | loss 7.3242 | sps 6.45
+step 725/2500 | loss 8.1477 | sps 6.50
+step 750/2500 | loss 7.5684 | sps 6.54
+step 775/2500 | loss 7.7367 | sps 6.41
+step 800/2500 | loss 7.7769 | sps 6.51
+step 825/2500 | loss 7.8817 | sps 6.50
+step 850/2500 | loss 7.5332 | sps 6.43
+step 875/2500 | loss 7.1675 | sps 6.50
+step 900/2500 | loss 7.9569 | sps 6.44
+step 925/2500 | loss 8.0676 | sps 6.57
+step 950/2500 | loss 8.1863 | sps 6.57
+step 975/2500 | loss 7.8918 | sps 6.46
+step 1000/2500 | loss 7.8516 | sps 6.58
+saved veil_10m_n20_nocnn_step00001000.pt
+step 1025/2500 | loss 7.9645 | sps 6.22
+step 1050/2500 | loss 7.6923 | sps 6.51
+step 1075/2500 | loss 7.8017 | sps 6.53
+step 1100/2500 | loss 8.0725 | sps 6.41
+step 1125/2500 | loss 7.8508 | sps 6.48
+step 1150/2500 | loss 7.8231 | sps 6.55
+step 1175/2500 | loss 7.8533 | sps 6.59
+step 1200/2500 | loss 7.4147 | sps 6.53
+step 1225/2500 | loss 7.8326 | sps 6.43
+step 1250/2500 | loss 7.7087 | sps 6.53
+step 1275/2500 | loss 7.4605 | sps 6.50
+step 1300/2500 | loss 8.0161 | sps 6.43
+step 1325/2500 | loss 7.8049 | sps 6.55
+step 1350/2500 | loss 7.8069 | sps 6.42
+step 1375/2500 | loss 7.6543 | sps 6.50
+step 1400/2500 | loss 8.0683 | sps 6.56
+step 1425/2500 | loss 8.3714 | sps 6.47
+step 1450/2500 | loss 7.9529 | sps 6.52
+step 1475/2500 | loss 8.1680 | sps 6.48
+step 1500/2500 | loss 7.9593 | sps 6.45
+saved veil_10m_n20_nocnn_step00001500.pt
+step 1525/2500 | loss 8.0325 | sps 6.21
+step 1550/2500 | loss 7.8691 | sps 6.40
+step 1575/2500 | loss 7.5094 | sps 6.52
+step 1600/2500 | loss 7.7332 | sps 6.50
+step 1625/2500 | loss 8.0868 | sps 6.47
+step 1650/2500 | loss 7.9517 | sps 6.53
+step 1675/2500 | loss 7.6939 | sps 6.51
+step 1700/2500 | loss 7.8823 | sps 6.53
+step 1725/2500 | loss 7.9135 | sps 6.50
+step 1750/2500 | loss 7.7821 | sps 6.50
+step 1775/2500 | loss 7.5544 | sps 6.50
+step 1800/2500 | loss 7.5545 | sps 6.52
+step 1825/2500 | loss 7.6970 | sps 6.51
+step 1850/2500 | loss 8.2450 | sps 6.50
+step 1875/2500 | loss 7.4124 | sps 6.49
+step 1900/2500 | loss 8.1188 | sps 6.53
+step 1925/2500 | loss 7.6999 | sps 6.50
+step 1950/2500 | loss 7.7230 | sps 6.50
+step 1975/2500 | loss 7.3984 | sps 6.50
+step 2000/2500 | loss 7.0835 | sps 6.41
+saved veil_10m_n20_nocnn_step00002000.pt
+step 2025/2500 | loss 7.6940 | sps 6.29
+step 2050/2500 | loss 7.5052 | sps 6.55
+step 2075/2500 | loss 7.6802 | sps 6.42
+step 2100/2500 | loss 7.5573 | sps 6.48
+step 2125/2500 | loss 7.7208 | sps 6.46
+step 2150/2500 | loss 7.9428 | sps 6.51
+step 2175/2500 | loss 7.3562 | sps 6.52
+step 2200/2500 | loss 7.0717 | sps 6.48

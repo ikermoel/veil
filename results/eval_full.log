@@ -1,0 +1,150 @@
+============================================================
+PARTE 1: BPB directo para GPT y parallel (CE-based)
+============================================================
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (5493 > 1024). Running this sequence through the model will result in indexing errors
+
+gpt_10m: BPB=1.6399 | bits/tok=7.3341
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/root/veil_code/veil/data/dataset.py:67: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:206.)
+  img_tensor = torch.from_numpy(img_arr).float().unsqueeze(0) / 255.0
+
+parallel_10m_n4: BPB=2.4914 | bits/tok=11.1679
+
+parallel_10m_n5: BPB=2.4747 | bits/tok=11.1126
+
+parallel_10m_n20: BPB=2.4841 | bits/tok=11.0277
+
+============================================================
+PARTE 2: Probe-BPB para VEIL (linear probe sobre BLANK hiddens)
+============================================================
+
+=== Probe-BPB: veil_10m_n1_nocnn ===
+Loaded veil_10m_n1_nocnn_step00002500.pt
+  probe step 0/500 | loss 10.8845
+  probe step 50/500 | loss 9.8113
+  probe step 100/500 | loss 8.5977
+  probe step 150/500 | loss 8.9322
+  probe step 200/500 | loss 9.2694
+  probe step 250/500 | loss 7.7630
+  probe step 300/500 | loss 8.4373
+  probe step 350/500 | loss 9.1562
+  probe step 400/500 | loss 7.7887
+  probe step 450/500 | loss 8.0875
+  probe step 499/500 | loss 7.9157
+
+veil_10m_n1_nocnn (probe): BPB=2.7148 | bits/tok=12.9160
+
+=== Probe-BPB: veil_10m_n1 ===
+Loaded veil_10m_n1_step00002500.pt
+  probe step 0/500 | loss 10.8319
+  probe step 50/500 | loss 9.6654
+  probe step 100/500 | loss 8.3982
+  probe step 150/500 | loss 8.7073
+  probe step 200/500 | loss 9.0041
+  probe step 250/500 | loss 7.6282
+  probe step 300/500 | loss 8.2445
+  probe step 350/500 | loss 8.9365
+  probe step 400/500 | loss 7.8080
+  probe step 450/500 | loss 8.0581
+  probe step 499/500 | loss 7.7719
+
+veil_10m_n1 (probe): BPB=2.6563 | bits/tok=12.6377
+
+=== Probe-BPB: veil_10m_n5_nocnn ===
+Loaded veil_10m_n5_nocnn_step00002500.pt
+  probe step 0/500 | loss 10.8994
+  probe step 50/500 | loss 8.4321
+  probe step 100/500 | loss 7.9691
+  probe step 150/500 | loss 8.9208
+  probe step 200/500 | loss 7.9633
+  probe step 250/500 | loss 8.2519
+  probe step 300/500 | loss 7.9706
+  probe step 350/500 | loss 8.7839
+  probe step 400/500 | loss 8.2245
+  probe step 450/500 | loss 7.6039
+  probe step 499/500 | loss 9.3124
+
+veil_10m_n5_nocnn (probe): BPB=2.7045 | bits/tok=12.1778
+
+=== Probe-BPB: veil_10m_n5 ===
+Loaded veil_10m_n5_step00002500.pt
+  probe step 0/500 | loss 10.8436
+  probe step 50/500 | loss 8.3736
+  probe step 100/500 | loss 7.9253
+  probe step 150/500 | loss 8.9301
+  probe step 200/500 | loss 7.9423
+  probe step 250/500 | loss 8.0611
+  probe step 300/500 | loss 7.9625
+  probe step 350/500 | loss 8.7819
+  probe step 400/500 | loss 8.2201
+  probe step 450/500 | loss 7.6025
+  probe step 499/500 | loss 9.3193
+
+veil_10m_n5 (probe): BPB=2.7039 | bits/tok=12.1752
+
+=== Probe-BPB: veil_10m_n20_nocnn ===
+Loaded veil_10m_n20_nocnn_step00002500.pt
+  probe step 0/500 | loss 10.8644
+  probe step 50/500 | loss 7.7754
+  probe step 100/500 | loss 8.0930
+  probe step 150/500 | loss 7.7123
+  probe step 200/500 | loss 8.7923
+  probe step 250/500 | loss 8.3304
+  probe step 300/500 | loss 7.7496
+  probe step 350/500 | loss 7.8696
+  probe step 400/500 | loss 8.0895
+  probe step 450/500 | loss 8.0140
+  probe step 499/500 | loss 7.9704
+
+veil_10m_n20_nocnn (probe): BPB=2.5635 | bits/tok=11.5648
+
+=== Probe-BPB: veil_10m_n20 ===
+Loaded veil_10m_n20_step00002500.pt
+  probe step 0/500 | loss 10.8622
+  probe step 50/500 | loss 7.7622
+  probe step 100/500 | loss 8.0841
+  probe step 150/500 | loss 7.7014
+  probe step 200/500 | loss 8.7668
+  probe step 250/500 | loss 8.3211
+  probe step 300/500 | loss 7.7402
+  probe step 350/500 | loss 7.8583
+  probe step 400/500 | loss 8.0729
+  probe step 450/500 | loss 8.0145
+  probe step 499/500 | loss 7.9640
+
+veil_10m_n20 (probe): BPB=2.5593 | bits/tok=11.5461
+
+============================================================
+PARTE 3: OCR-BPB para VEIL (end-to-end via Tesseract)
+============================================================
+
+=== OCR-BPB: veil_10m_n1_nocnn ===
+Loaded veil_10m_n1_nocnn_step00002500.pt
+  batch 0/30 | tokens 128 | acc 0.000
+  batch 5/30 | tokens 768 | acc 0.000
+  batch 10/30 | tokens 1408 | acc 0.000
+  batch 15/30 | tokens 2048 | acc 0.000
+  batch 20/30 | tokens 2688 | acc 0.000
+  batch 25/30 | tokens 3328 | acc 0.000
+
+veil_10m_n1_nocnn (ocr): BPB=3.6791 | acc=0.000
+
+=== OCR-BPB: veil_10m_n1 ===
+Loaded veil_10m_n1_step00002500.pt
+  batch 0/30 | tokens 128 | acc 0.000
+  batch 5/30 | tokens 768 | acc 0.000
+  batch 10/30 | tokens 1408 | acc 0.000
+  batch 15/30 | tokens 2048 | acc 0.000
+  batch 20/30 | tokens 2688 | acc 0.000
+  batch 25/30 | tokens 3328 | acc 0.000
+
+veil_10m_n1 (ocr): BPB=3.6791 | acc=0.000
+
+=== OCR-BPB: veil_10m_n5_nocnn ===
+Loaded veil_10m_n5_nocnn_step00002500.pt
+  batch 0/30 | tokens 640 | acc 0.000
+  batch 5/30 | tokens 3840 | acc 0.001
+  batch 10/30 | tokens 7040 | acc 0.001
+  batch 15/30 | tokens 10240 | acc 0.001
+  batch 20/30 | tokens 13440 | acc 0.000
+  batch 25/30 | tokens 16640 | acc 0.001

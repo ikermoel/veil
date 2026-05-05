@@ -1,0 +1,30 @@
+# Config 3 — Parallel decoding puro N=5
+
+model:
+  type: parallel
+  vocab_size: 50257
+  context_len: 256
+  n_blanks: 5
+  n_layers: 4
+  hidden_size: 128
+  n_heads: 4
+  ffn_dim: 512
+  dropout: 0.0
+
+data:
+  subset: sample-10BT
+  seed: 42
+
+training:
+  batch_size: 16
+  grad_accum: 1
+  total_steps: 1500
+  warmup_steps: 100
+  lr: 3.0e-4
+  weight_decay: 0.1
+  grad_clip: 1.0
+  mixed_precision: true
+  log_every: 25
+  ckpt_every: 500
+  wandb: true
+  wandb_project: veil-phase1

@@ -1,0 +1,33 @@
+# VEIL N=5 con pixel-level CE (Image-GPT style)
+# Cada pixel es un "token" en {0..255}, CE en lugar de MSE.
+# Sin CNN, sin vocab head — la imagen ES el medio.
+
+model:
+  type: veil_imagegpt
+  vocab_size: 50257
+  context_len: 512
+  n_blanks: 5
+  n_layers: 6
+  hidden_size: 256
+  n_heads: 8
+  ffn_dim: 1024
+  pixel_head_channels: 64
+  dropout: 0.0
+
+data:
+  subset: sample-10BT
+  seed: 42
+
+training:
+  batch_size: 64
+  grad_accum: 2
+  total_steps: 2500
+  warmup_steps: 150
+  lr: 6.0e-4
+  weight_decay: 0.1
+  grad_clip: 1.0
+  mixed_precision: false
+  log_every: 25
+  ckpt_every: 500
+  wandb: true
+  wandb_project: veil-phase2
