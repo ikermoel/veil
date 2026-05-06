@@ -1,153 +1,153 @@
 # VEIL — Visual Emission Inference Language model
 
-> **TL;DR**: Intentamos reemplazar el vocab head de un LM por una imagen renderizada del texto, decodificada por OCR. Después de ~12 horas de experimentos sistemáticos en una AMD MI300X, la conclusión es que **la arquitectura no funciona** como método competitivo. Pero el camino dejó hallazgos publicables. Este repo documenta todo: la propuesta, el código, los intentos, los resultados y por qué fallaron.
+> **TL;DR**: We tried replacing the vocab head of a language model with a rendered image of the text, decoded back to tokens via OCR. After ~12 hours of systematic experiments on an AMD MI300X, the conclusion is that **the architecture does not work** as a competitive method. But the journey produced publishable findings. This repo documents everything: the proposal, the code, the attempts, the results, and why they failed.
 
 ---
 
-## La idea original
+## The original idea
 
-Un transformer autoregresivo que en lugar de predecir un token a la vez, predice **N tokens simultáneamente como una imagen renderizada** del texto. Una CNN refina la imagen y un OCR externo la convierte de vuelta a tokens. **Hipótesis**: speedup de ~Nx vs decoding token-por-token, con calidad comparable.
+An autoregressive transformer that, instead of predicting one token at a time, predicts **N tokens simultaneously as a rendered image** of the text. A CNN refines the image and an external OCR converts it back to tokens. **Hypothesis**: ~Nx speedup over token-by-token decoding, with comparable quality.
 
-Ver [`veil_model_spec.md`](./veil_model_spec.md) para la especificación arquitectónica completa.
-
----
-
-## Spoiler: no funcionó
-
-![Accuracy por approach](./figures/fig2_accuracy.png)
-
-Probamos sistemáticamente **10 enfoques** para entrenar VEIL a 10M parámetros con ~30 min de compute cada uno:
-
-- Pixel MSE puro → mode collapse a "glifo gris promedio"
-- Pixel CE estilo Image-GPT → mode collapse a "fondo blanco"
-- Class weighting (text_weight=20-50) → mode collapse parcial
-- Inverted rendering (texto blanco sobre negro) → cajas idénticas por slot
-- Perceptual loss con VGG16 → ningún cambio significativo
-- OCR loss diferenciable → modelo engaña al OCR sin aprender
-- Pre-entrenar pixel head supervisado + alignment → primera posición OK, resto colapsa
-- Adapter MLP entre transformer y pixel head → empeoró
-- **Diffusion + CE auxiliar** → resuelve mode collapse pero no supera baselines
-- Diffusion N=1 (sin paralelismo) → 52% acc, todavía debajo de char-GPT
+See [`veil_model_spec.md`](./veil_model_spec.md) for the full architectural specification.
 
 ---
 
-## El diagnóstico real
+## Spoiler: it didn't work
+
+![Accuracy by approach](./figures/fig2_accuracy.png)
+
+We systematically tried **10 approaches** to train VEIL at 10M parameters with ~30 min of compute each:
+
+- Pure pixel MSE → mode collapse to "average gray glyph"
+- Image-GPT-style pixel CE → mode collapse to "white background"
+- Class weighting (text_weight=20-50) → partial mode collapse
+- Inverted rendering (white text on black) → identical boxes per slot
+- Perceptual loss with VGG16 → no significant change
+- Differentiable OCR loss → model fools the OCR without learning
+- Supervised pre-training of pixel head + alignment → first position OK, rest collapses
+- MLP adapter between transformer and pixel head → made it worse
+- **Diffusion + auxiliary CE** → solves mode collapse but doesn't beat baselines
+- Diffusion N=1 (no parallelism) → 52% acc, still below char-GPT
+
+---
+
+## The real diagnosis
 
 ![Pareto frontier](./figures/fig3_pareto.png)
 
-Hay **dos problemas estructurales** distintos:
+There are **two distinct structural problems**:
 
-**1. Mode collapse en pixel reconstruction**
-Cualquier loss pixel-based (MSE, CE, weighted, perceptual) tiene un mínimo trivial: predecir el promedio. El modelo se queda ahí sin aprender a renderizar caracteres específicos.
+**1. Mode collapse in pixel reconstruction**
+Any pixel-based loss (MSE, CE, weighted, perceptual) has a trivial minimum: predict the average. The model gets stuck there and never learns to render specific characters.
 
-✅ **Resuelto con diffusion**: noise prediction tiene gradient signal balanceado por construcción, no hay "promedio" que minimice trivialmente.
+✅ **Solved by diffusion**: noise prediction has a balanced gradient signal by construction — there's no "average" that minimizes the objective trivially.
 
-**2. Límite info-teórico del parallel decoding**
-Predecir N tokens en paralelo dado solo el contexto previo tiene un techo de calidad. BLANK_5 no puede saber qué predijo BLANK_4 sin verifier.
+**2. Information-theoretic limit of parallel decoding**
+Predicting N tokens in parallel given only the prior context has a quality ceiling. BLANK_5 cannot know what BLANK_4 predicted without a verifier.
 
-❌ **No resuelto por ningún medium** — la imagen no agrega información que tokens no tengan.
+❌ **Not solved by any medium** — the image adds no information that tokens don't already have.
 
-![Evolución](./figures/fig1_evolution.png)
+![Evolution](./figures/fig1_evolution.png)
 
-A N=1 (sin paralelismo), diffusion VEIL llega a 52% accuracy. A N=10, plateuea en 19%. La diferencia es exactamente el costo del paralelismo.
+At N=1 (no parallelism), diffusion VEIL reaches 52% accuracy. At N=10 it plateaus at 19%. The difference is exactly the cost of parallelism.
 
 ---
 
-## Muestras visuales del fracaso (y un éxito parcial)
+## Visual samples of the failure (and a partial success)
 
 ![Samples](./figures/fig4_samples.png)
 
-De izquierda a derecha:
-- **Pixel MSE**: el carácter "ã" repetido 20 veces en cada slot
-- **Image-GPT pixel CE**: cajas vacías uniformes
-- **Class weighting**: bandas verticales repetidas
-- **Inverted**: cajas idénticas por slot
-- **Pretrain pixel head supervisado**: 🎯 chars perfectamente legibles (la arquitectura tiene capacidad)
-- **Diffusion N=10**: chars distintos por slot, pero contenido random
+From left to right:
+- **Pixel MSE**: the character "ã" repeated 20 times across every slot
+- **Image-GPT pixel CE**: uniform empty boxes
+- **Class weighting**: repeated vertical bands
+- **Inverted**: identical boxes per slot
+- **Supervised pre-trained pixel head**: 🎯 perfectly legible characters (the architecture has the capacity)
+- **Diffusion N=10**: distinct chars per slot, but random content
 
 ---
 
-## Lo que aprendimos
+## What we learned
 
-1. **Pixel reconstruction loss tiene mínimos triviales atractivos**. Es conocido en image generation desde 2016 (Johnson et al., perceptual losses) — lo redescubrimos por las malas.
+1. **Pixel reconstruction loss has attractive trivial minima**. This has been known in image generation since 2016 (Johnson et al., perceptual losses) — we rediscovered it the hard way.
 
-2. **Pre-training supervisado funciona**. El pixel head puede aprender a renderizar 128 caracteres en ~1 minuto. La arquitectura tiene capacidad.
+2. **Supervised pre-training works**. The pixel head can learn to render 128 characters in ~1 minute. The architecture has the capacity.
 
-3. **End-to-end con losses indirectas (pixel/perceptual/OCR) es estructuralmente más débil que CE directa**. Los gradientes atraviesan más capas no-lineales y se atenúan.
+3. **End-to-end with indirect losses (pixel/perceptual/OCR) is structurally weaker than direct CE**. Gradients pass through more non-linear layers and get attenuated.
 
-4. **Diffusion sí resuelve el mode collapse** y produce imágenes con estructura real de texto. Pero el límite del parallel decoding sin verifier sigue siendo el mismo.
+4. **Diffusion does solve mode collapse** and produces images with real text structure. But the parallel-decoding-without-verifier limit remains the same.
 
-5. **El paper viable**: "Spatial diffusion for image-mediated language modeling — why mode-collapse-resolution doesn't beat direct cross-entropy". Workshop level.
+5. **The publishable paper**: "Spatial diffusion for image-mediated language modeling — why mode-collapse-resolution doesn't beat direct cross-entropy". Workshop level.
 
 ---
 
-## Estructura del repo
+## Repo structure
 
 ```
 VEIL/
-├── README.md                    # este archivo
-├── veil_model_spec.md           # spec arquitectónica original (con 3 fases)
-├── EXPERIMENT_LOG.md            # log completo de TODOS los experimentos
-├── figures/                     # gráficas generadas
-├── samples/                     # 60+ PNGs documentando outputs visuales
-├── results/                     # logs de training y CSVs de eval
-├── checkpoints/                 # checkpoints finales (~22-225 MB cada uno)
-└── veil_code/                   # código fuente del paquete VEIL
+├── README.md                    # this file
+├── veil_model_spec.md           # original architectural spec (with 3-phase plan)
+├── EXPERIMENT_LOG.md             # full log of EVERY experiment
+├── figures/                      # generated figures
+├── samples/                      # 60+ PNGs documenting visual outputs
+├── results/                      # training logs and eval CSVs
+├── checkpoints/                  # final checkpoints (gitignored — ~22-225 MB each)
+└── veil_code/                    # source code of the VEIL package
     ├── veil/
-    │   ├── data/                # rendering, tokenizer, dataset (BPE + char-level)
-    │   ├── models/              # transformer, pixel head, CNN, baselines, diffusion
-    │   ├── training/            # losses, scheduled sampling, perceptual, checkpointing
-    │   ├── inference/           # OCR (PaddleOCR + Tesseract), generación bloque a bloque
-    │   ├── eval/                # BPB (direct CE, probe, OCR-end-to-end)
-    │   └── utils/               # detección Colab/RunPod/AMD-DO, configs YAML
-    ├── configs/                 # 14+ YAMLs de los experimentos corridos
-    ├── scripts/                 # entrenamiento + eval + diffusion + char + OCR loss
-    └── notebooks/               # render demo, training, eval table
+    │   ├── data/                 # rendering, tokenizer, dataset (BPE + char-level)
+    │   ├── models/               # transformer, pixel head, CNN, baselines, diffusion
+    │   ├── training/             # losses, scheduled sampling, perceptual, checkpointing
+    │   ├── inference/            # OCR (PaddleOCR + Tesseract), block-by-block generation
+    │   ├── eval/                 # BPB (direct CE, probe, OCR-end-to-end)
+    │   └── utils/                # Colab/RunPod/AMD-DO detection, YAML configs
+    ├── configs/                  # 14+ YAMLs for the experiments we ran
+    ├── scripts/                  # training + eval + diffusion + char + OCR loss
+    └── notebooks/                # render demo, training, eval table
 ```
 
 ---
 
-## Para reproducir
+## How to reproduce
 
-Hardware usado: **AMD Instinct MI300X** (192 GB HBM3) en AMD DigitalOcean.
+Hardware used: **AMD Instinct MI300X** (192 GB HBM3) on AMD DigitalOcean.
 
 ```bash
-# 1. SSH al droplet AMD MI300X
-# 2. Subir veil_code/
-# 3. Instalar:
+# 1. SSH into AMD MI300X droplet
+# 2. Upload veil_code/
+# 3. Install:
 pip install --break-system-packages torch torchvision \
     --index-url https://download.pytorch.org/whl/rocm6.2
 pip install --break-system-packages transformers datasets Pillow \
     omegaconf wandb tqdm numpy einops pytesseract
 apt-get install -y fonts-dejavu tesseract-ocr
 
-# 4. Correr el experimento que más interesa
-python -m scripts.train_diffusion_veil_n1   # el menos malo
-python -m scripts.train_diffusion_veil      # N=10, mode collapse resuelto
-python -m scripts.train_all_phase2          # los 8 baselines pixel
+# 4. Run the experiment of interest
+python -m scripts.train_diffusion_veil_n1   # the least bad one
+python -m scripts.train_diffusion_veil      # N=10, mode collapse resolved
+python -m scripts.train_all_phase2          # the 8 pixel baselines
 ```
 
 ---
 
-## Honesto
+## Honest disclosure
 
-Este es un repo de **investigación negativa**. La idea original no se sostuvo, pero:
+This is a **negative-result research repo**. The original idea didn't hold up, but:
 
-- Los experimentos están bien diseñados y documentados
-- El código corre y es reproducible
-- Hay diagnóstico claro de POR QUÉ no funciona
-- Cualquier persona que tenga la misma idea puede leer este repo y ahorrarse ~$15-25 USD en compute
+- The experiments are well-designed and documented
+- The code runs and is reproducible
+- There's a clear diagnosis of WHY it doesn't work
+- Anyone who has the same idea can read this repo and save themselves ~$15-25 USD in compute
 
-Si vas a intentar algo similar, **no repitas estos errores**. Si tienes una ruta que sí funciona, abre un issue.
+If you're going to try something similar, **don't repeat these mistakes**. If you have a path that does work, open an issue.
 
 ---
 
-## Compute total
+## Total compute
 
-- ~12 horas de MI300X
-- ~$15-25 USD en AMD DigitalOcean
-- 11 modelos entrenados completos
-- 60+ samples PNG generados
-- 15+ logs de training
+- ~12 hours on MI300X
+- ~$15-25 USD on AMD DigitalOcean
+- 11 fully trained models
+- 60+ PNG samples generated
+- 15+ training logs
 
-Ver [`EXPERIMENT_LOG.md`](./EXPERIMENT_LOG.md) para el detalle granular.
+See [`EXPERIMENT_LOG.md`](./EXPERIMENT_LOG.md) for the granular breakdown.
